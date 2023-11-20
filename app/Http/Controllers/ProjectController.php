@@ -1,0 +1,78 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\SubjectFormRequest;
+use App\Models\Subject;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+use PhpParser\Node\NullableType;
+
+class ProjectController extends Controller
+{
+    public function index()
+    {
+        $subjects = Subject::all();
+
+        return view('subjects.list', [
+            'subjects' => $subjects,
+        ]);
+    }
+
+    public function show(Subject $subject)
+    {
+        // $subject = Subject::findOrFail($id);
+        return view('subjects.show', [
+            'subject' => $subject,
+        ]);
+    }
+
+    public function create()
+    {
+        return view('subjects.create'); // shows the subjects/show.blade.php
+    }
+
+    public function store(SubjectFormRequest $request)
+    {
+        Subject::create($request->validated());
+        // return view('subjects.show'); // shows the subjects/show.blade.php
+        return redirect('/subjects');
+    }
+
+    public function edit(Subject $subject) //$id comes from the end point in the router, which comes from the url, which comes from the edit button
+    {
+        // $subject = Subject::findOrFail($id);
+
+        return view('subjects.edit', [
+            'subject' => $subject,
+        ]); // shows the subjects/show.blade.php
+    }
+
+    public function update(Subject $subject, Request $request)
+    {
+        // $subject = Subject::find($id);
+        $validated_data = $request->validate([
+            'name' => 'required',
+            'description' => 'nullable',
+            'subject_code' => [
+                'required',
+                'regex:/^IP-\d{3}[A-Za-z]{3}$/',
+                Rule::unique('subjects')->ignore($subject->id),
+            ],
+            'credit_value' => 'required|integer',
+            'image_url' => 'nullable|url',
+        ]);
+        // dd($validated_data); // update to database 
+        // return view('subjects.show'); // shows the subjects/show.blade.php
+        $subject->update($validated_data);
+        return redirect('/subjects');
+    }
+
+    public function destroy(Subject $subject)
+    {
+        // $subject = Subject::find($id);
+        $subject->delete();
+
+        return redirect('/subjects');
+    }
+}
