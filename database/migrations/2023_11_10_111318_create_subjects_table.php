@@ -19,8 +19,11 @@ return new class extends Migration
             $table->string('subject_code')->unique();
             $table->integer('credit_value');
             $table->string('image_url')->nullable();
+            $table->unsignedBigInteger('user_id')->nullable();
 
             $table->timestamps();
+
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
         });
     }
 

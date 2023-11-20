@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Subject;
 use App\Models\Task;
+use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -29,7 +30,9 @@ class SubjectSeeder extends Seeder
         DB::table('tasks')->truncate();
 
         // Create subjects and associated tasks
+        $users = User::all();
         Subject::factory()
+            ->for($users->random())
             ->has(Task::factory()->count(5), 'tasks')
             ->count(10)
             ->create();
