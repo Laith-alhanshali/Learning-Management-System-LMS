@@ -42,8 +42,9 @@ Route::get('/', function () {
 
 // Route::get('/subjects/{subject}', [ProjectController::class, 'show']);
 
-Route::resource('subjects', ProjectController::class); // /subjects will be handled by projectController class.
-Route::resource('subjects.tasks', TaskController::class)->shallow();
+Route::resource('subjects', ProjectController::class)->middleware('auth');//middleware will only allow authorized users to access // /subjects will be handled by projectController class.
+
+Route::resource('subjects.tasks', TaskController::class)->shallow()->middleware('auth');
 
 Auth::routes();
 

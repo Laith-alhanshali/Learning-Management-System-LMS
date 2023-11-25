@@ -22,6 +22,7 @@ class TaskController extends Controller
      */
     public function create(Subject $subject)
     {
+        $this->authorize('access', $subject);
         return view('tasks.create', ['subject' => $subject]);
     }
 
@@ -30,6 +31,7 @@ class TaskController extends Controller
      */
     public function store(Subject $subject, StoreTaskRequest $request)// these parameters come from the url
     {
+        $this->authorize('access', $subject);
         $subject->tasks()->create($request->validated());
         return redirect()->route('subjects.show', ['subject' =>$subject->id]);
     }
@@ -47,15 +49,18 @@ class TaskController extends Controller
      */
     public function edit(Task $task)
     {
-        //
+        $this->authorize('access', $task);
+        return view('tasks.edit', ['task' => $task]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateTaskRequest $request, Task $task)
+    public function update(StoreTaskRequest $request, Task $task)
     {
-        //
+        $task->update($request->validated());
+        return redirect()->route('subjects.show', ['subject' => $task->subject_id]);
+        // ('subjects.show', ['subject' => $task->subject_id]); check the php artisan route:list to know what is needed and how to use.
     }
 
     /**
@@ -63,6 +68,6 @@ class TaskController extends Controller
      */
     public function destroy(Task $task)
     {
-        //
+        $this->authorize('access', $task);
     }
 }

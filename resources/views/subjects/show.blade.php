@@ -12,7 +12,7 @@
   </form>
   <div class="list-group">
     @foreach($subject->tasks as $task)
-    <a href="#" class="list-group-item list-group-item-action" style="background-color: #bbb7b4">
+    <div class="list-group-item list-group-item-action" style="background-color: #bbb7b4">
       <p class="d-flex justify-content-between align-items-center">
         <span>
           Task: {{ $task->name }}
@@ -21,7 +21,9 @@
         <!-- Add any other details you want to display -->
         <span class="badge badge-primary badge-pill">{{ $task->points }} Points</span>
       </p>
-    </a>
+      <a href="{{ route( 'tasks.edit', ['task' => $task->id] ) }}" class="btn btn-secondary">Edit</a>
+      <!-- tasks.edit comes from php artisan route:list, and check which method you can use and how to use it -->
+    </div>
     @endforeach
   </div>
 </div>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\SubjectFormRequest;
 use App\Models\Subject;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use PhpParser\Node\NullableType;
 
@@ -12,16 +13,17 @@ class ProjectController extends Controller
 {
     public function index()
     {
-        $subjects = Subject::all();
+        // $subjects = Subject::all();
 
         return view('subjects.list', [
-            'subjects' => $subjects,
+            'subjects' => Auth::user()->subjects, // select the subject that belong to this authenticated user
         ]);
     }
 
     public function show(Subject $subject)
     {
         // $subject = Subject::findOrFail($id);
+        $this->authorize('access', $subject); // only if this is true, continue to the view
         return view('subjects.show', [
             'subject' => $subject,
         ]);
@@ -34,7 +36,8 @@ class ProjectController extends Controller
 
     public function store(SubjectFormRequest $request)
     {
-        Subject::create($request->validated());
+        // Subject::create($request->validated());
+        Auth::user()->subjects()->create($request->validated());
         // return view('subjects.show'); // shows the subjects/show.blade.php
         return redirect('/subjects');
     }
@@ -42,7 +45,7 @@ class ProjectController extends Controller
     public function edit(Subject $subject) //$id comes from the end point in the router, which comes from the url, which comes from the edit button
     {
         // $subject = Subject::findOrFail($id);
-
+        $this->authorize('access', $subject);
         return view('subjects.edit', [
             'subject' => $subject,
         ]); // shows the subjects/show.blade.php
@@ -62,8 +65,7 @@ class ProjectController extends Controller
             'credit_value' => 'required|integer',
             'image_url' => 'nullable|url',
         ]);
-        // dd($validated_data); // update to database 
-        // return view('subjects.show'); // shows the subjects/show.blade.php
+        $this->authorize('access', $subject);
         $subject->update($validated_data);
         return redirect('/subjects');
     }
@@ -71,8 +73,8 @@ class ProjectController extends Controller
     public function destroy(Subject $subject)
     {
         // $subject = Subject::find($id);
+        $this->authorize('access', $subject);
         $subject->delete();
-
         return redirect('/subjects');
     }
 }
