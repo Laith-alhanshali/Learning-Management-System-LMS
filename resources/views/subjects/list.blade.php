@@ -13,7 +13,7 @@
         @endif
         <div class="card-body">
           <h5 class="card-title">{{ $subject['name'] }} </h5>
-          <p class="card-text">{{ $subject['description'] }}</p>
+          <!-- <p class="card-text">{{ $subject['description'] }}</p> -->
           <p class="card-text"><small class="text-muted">Last updated {{$subject->updated_at}}</small></p>
           <p class="card-text"><small class="text-muted">credit value {{$subject->credit_value}}</small></p>
           <a href="/subjects/{{$subject['id']}}" class="btn btn-primary">Open</a>

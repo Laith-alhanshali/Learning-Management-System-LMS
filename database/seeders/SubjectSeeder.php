@@ -14,14 +14,6 @@ class SubjectSeeder extends Seeder
     /**
      * Run the database seeds.
      */
-    // public function run(): void
-    // {
-    //     DB::table('subjects')->truncate();
-    //     Subject::factory()
-    //         ->hasTasks(5)
-    //         ->count(10)
-    //         ->create();
-    // }
 
     public function run(): void
     {
@@ -31,11 +23,13 @@ class SubjectSeeder extends Seeder
 
         // Create subjects and associated tasks
         $users = User::all();
-        Subject::factory()
-            ->for($users->random())
-            ->has(Task::factory()->count(5), 'tasks')
-            ->count(10)
-            ->create();
+        foreach ($users as $user) {
+            Subject::factory()
+                ->for($user)
+                ->has(Task::factory()->count(2), 'tasks') // Adjust the count as needed
+                ->count(5) // Adjust the count as needed
+                ->create();
+        }
     }
 
 

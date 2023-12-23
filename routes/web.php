@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\SolutionController;
 use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Auth;
 
@@ -49,3 +50,7 @@ Route::resource('subjects.tasks', TaskController::class)->shallow()->middleware(
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+Route::resource('subjects.tasks.solutions', SolutionController::class)->middleware('auth');
+Route::get('/subjects/{subject}/tasks/{task}/solutions/{solution}/evaluate', [SolutionController::class, 'evaluate'])->name('solutions.evaluate');
+// Route::put('/subjects/{subject}/tasks/{task}/solutions/{solution}', [SolutionController::class, 'update'])->name('solutions.update');

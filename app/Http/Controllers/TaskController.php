@@ -41,7 +41,8 @@ class TaskController extends Controller
      */
     public function show(Task $task)
     {
-        //
+        $this->authorize('access', $task);
+        return view('tasks.show', ['task' => $task]);
     }
 
     /**

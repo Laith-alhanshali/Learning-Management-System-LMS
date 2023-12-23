@@ -1,0 +1,32 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Models\Solution;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/**
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Solution>
+ */
+class SolutionFactory extends Factory
+{
+    /**
+     * Define the model's default state.
+     *
+     * @return array<string, mixed>
+     */
+    protected $model = Solution::class;
+
+    public function definition()
+    {
+        return [
+            'task_id' => rand(1, 10), // Adjust the range as needed
+            'description' => $this->faker->sentence,
+            'submission_date' => now(),
+            'submitter_name' => $this->faker->name,
+            'submitter_email' => $this->faker->unique()->safeEmail,
+            'evaluation_points' => $this->faker->optional()->numberBetween(1, 10), // Allow null with optional()
+            'evaluation_time' => now(),
+        ];
+    }
+}

@@ -21,5 +21,12 @@ class DatabaseSeeder extends Seeder
 
         $this->call(UserSeeder::class);
         $this->call(SubjectSeeder::class);
+
+        $this->call(FilterSeeder::class);
+        $this->call(TaskSeeder::class);
+
+        $this->call(SolutionsSeeder::class);
+        // Attach filters to tasks
+        // $this->call(FilterTaskSeeder::class);
     }
 }
