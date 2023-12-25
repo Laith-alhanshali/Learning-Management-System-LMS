@@ -27,6 +27,15 @@ class SolutionFactory extends Factory
             'submitter_email' => $this->faker->unique()->safeEmail,
             'evaluation_points' => $this->faker->optional()->numberBetween(1, 10), // Allow null with optional()
             'evaluation_time' => now(),
+            'file_path' => null,
         ];
+    }
+
+    // Add a method to set the file path
+    public function withFilePath(string $filePath)
+    {
+        return $this->state([
+            'file_path' => $filePath,
+        ]);
     }
 }

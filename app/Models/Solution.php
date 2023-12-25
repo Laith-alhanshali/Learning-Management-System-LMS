@@ -9,7 +9,7 @@ class Solution extends Model
 {
     use HasFactory;
 
-    public $fillable = ['task_id', 'description', 'submission_date', 'submitter_name', 'submitter_email', 'evaluation_points', 'evaluation_time'];
+    public $fillable = ['task_id', 'description', 'submission_date', 'submitter_name', 'submitter_email', 'evaluation_points', 'evaluation_time','file_path'];
 
     public function task()
     {

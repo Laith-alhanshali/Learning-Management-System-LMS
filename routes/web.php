@@ -53,4 +53,5 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 
 Route::resource('subjects.tasks.solutions', SolutionController::class)->middleware('auth');
 Route::get('/subjects/{subject}/tasks/{task}/solutions/{solution}/evaluate', [SolutionController::class, 'evaluate'])->name('solutions.evaluate');
+Route::post('/subjects/{subject}/tasks/{task}/solutions/{solution}/upload', [SolutionController::class, 'upload'])->name('solutions.upload');
 // Route::put('/subjects/{subject}/tasks/{task}/solutions/{solution}', [SolutionController::class, 'update'])->name('solutions.update');

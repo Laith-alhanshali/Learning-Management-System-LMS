@@ -8,6 +8,9 @@ use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Faker\Factory as Faker;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+
 
 class SolutionsSeeder extends Seeder
 {
@@ -16,19 +19,19 @@ class SolutionsSeeder extends Seeder
      */
     public function run()
     {
-        $faker = Faker::create(); // Initialize Faker
+        $faker = Faker::create();
         $tasks = Task::all();
         $users = User::all();
 
         foreach ($tasks as $task) {
             foreach ($users as $user) {
-                Solution::factory(1)->create([
+                $solution = Solution::factory()->create([
                     'task_id' => $task->id,
-                    'description' => $faker->sentence, // Add a description here
+                    'description' => $faker->sentence,
                     'submission_date' => now(),
                     'submitter_name' => $user->name,
                     'submitter_email' => $user->email,
-                    'evaluation_points' => $faker->optional(0.3, null)->numberBetween(1, 10), // 30% chance of being null
+                    'evaluation_points' => $faker->optional(0.3, null)->numberBetween(1, 10),
                     'evaluation_time' => now(),
                 ]);
             }

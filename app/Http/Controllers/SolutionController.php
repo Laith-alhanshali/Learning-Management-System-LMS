@@ -16,10 +16,14 @@ class SolutionController extends Controller
 
     public function show($subject, $task, $solution)
     {
-        // Assuming you need to authorize the user
-        // $this->authorize('access', Solution::find($solution));
-        $this->authorize('access', $solution);
-        return view('solutions.show', ['solution' => $solution]); //Solution::find($solution->id)
+        // Assuming you have a relationship named 'task' in your Solution model
+        // $solutionModel = Solution::findOrFail($solution);
+        $taskModel = $solution->task;
+
+        return view('solutions.show', [
+            'task' => $taskModel,
+            'solution' => $solution,
+        ]);
     }
 
 
@@ -49,5 +53,27 @@ class SolutionController extends Controller
         ]);
 
         return redirect()->route('subjects.tasks.solutions.show', ['subject' => $subject, 'task' => $task, 'solution' => $solution->id])->with('success', 'Evaluation updated successfully');
+    }
+
+    public function upload(Request $request, $subject, $task, $solution)
+    {
+        $request->validate([
+            'file' => 'required|mimes:pdf,doc,docx|max:10240', // Adjust the validation rules as needed
+        ]);
+
+        if ($request->hasFile('file')) {
+            // Store the uploaded file
+            $file = $request->file('file');
+            $filePath = $file->storeAs('solution_files', $file->getClientOriginalName(), 'public');
+
+            // Update the solution with the file path
+            $solution->update([
+                'file_path' => $filePath, // Corrected variable name
+            ]);
+            // Redirect back to the show page with a success message
+            return redirect()->route('subjects.tasks.solutions.show', ['subject' => $subject, 'task' => $task, 'solution' => $solution->id])->with('message', 'File uploaded successfully');
+        } else {
+            return response()->json(['message' => 'File upload failed'], 500);
+        }
     }
 }

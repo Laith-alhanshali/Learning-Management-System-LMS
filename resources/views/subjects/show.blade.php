@@ -3,6 +3,7 @@
 @section('content')
 <div class="container py-3">
   <h2>{{$subject->name}}</h2>
+  <h6>{{$subject->description}}</h6>
   <a href="{{route ( 'subjects.tasks.create', ['subject' => $subject->id] )}}" class="btn btn-primary">Add new Task</a>
   <a href="/subjects/{{$subject['id']}}/edit" class="btn btn-info">Edit</a>
   <form action="/subjects/{{$subject['id']}}" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this subject?');">
