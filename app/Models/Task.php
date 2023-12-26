@@ -16,11 +16,6 @@ class Task extends Model
         return $this->belongsTo(Subject::class);
     }
 
-    public function filters()
-    {
-        return $this->belongsToMany(Filter::class);
-    }
-
     public function solutions()
     {
         return $this->hasMany(Solution::class);
