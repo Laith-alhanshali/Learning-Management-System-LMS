@@ -8,16 +8,35 @@ use Illuminate\Http\Request;
 
 class SolutionController extends Controller
 {
-    // public function show(Solution $solution)
-    // {
-    //     // $this->authorize('access', $solution);
-    //     return view('solutions.show', ['solution' => $solution]);
-    // }
+    public function store(Request $request, $subject, $task)
+    {
+        $request->validate([
+            'comment' => 'required|string',
+            'file' => 'required|mimes:pdf,doc,docx|max:10240',
+        ]);
+        $task = Task::findOrFail($task);
+        $subject = Task::findOrFail($subject);
+        // Get the authenticated user
+        $user = auth()->user();
+
+        // Store the uploaded file
+        $file = $request->file('file');
+        $filePath = $file->storeAs('solution_files', $file->getClientOriginalName(), 'public');
+
+        // Create a new solution
+        $solution = Solution::create([
+            'task_id' => $task->id,
+            'description' => $request->comment,
+            'submitter_name' => $user->name,
+            'submitter_email' => $user->email,
+            'file_path' => $filePath,
+        ]);
+        return redirect()->route('tasks.show', ['subject' => $subject->id, 'task' => $task->id])->with('success', 'Solution uploaded successfully!');
+    }
+
 
     public function show($subject, $task, $solution)
     {
-        // Assuming you have a relationship named 'task' in your Solution model
-        // $solutionModel = Solution::findOrFail($solution);
         $taskModel = $solution->task;
 
         return view('solutions.show', [
@@ -40,9 +59,6 @@ class SolutionController extends Controller
 
     public function update(Request $request, $subject, $task, $solution)
     {
-        // dd($solution);
-        // $solution = Solution::findOrFail($solution);
-        // Assuming you have a validation rule for evaluation points (you can adjust as needed)
         $this->authorize('access', $solution);
         $request->validate([
             'evaluation_points' => 'required|integer',

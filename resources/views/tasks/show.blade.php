@@ -11,9 +11,21 @@
             <!-- Add other task details as needed -->
 
             <a href="{{ route('subjects.show', ['subject' => $task->subject->id]) }}" class="btn btn-dark">Back to Subject</a>
-            <a href="{{ route( 'tasks.edit', ['task' => $task->id] ) }}" class="btn btn-outline-warning">Edit</a>
-
+            <a href="{{ route( 'tasks.edit', ['task' => $task->id] ) }}" class="btn btn-warning">Edit</a>
+            <p></p>
             <!-- Display solutions with borders -->
+            <form action="{{ route('subjects.tasks.solutions.store', ['subject' => $task->subject->id, 'task' => $task->id]) }}" method="post" enctype="multipart/form-data">
+                @csrf
+                <div class="mb-3">
+                    <label for="comment">Comment:</label>
+                    <textarea class="form-control" id="comment" name="comment" rows="3"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="file">Upload Solution:</label>
+                    <input type="file" name="file" id="file" accept=".pdf, .doc, .docx">
+                </div>
+                <button type="submit" class="btn btn-success">Upload Solution</button>
+            </form>
             <div class="border p-3 mb-3">
                 @foreach ($task->solutions as $solution)
                 <div class="mb-3">
@@ -36,4 +48,16 @@
         </div>
     </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+<script>
+    // Handle the response from the upload form
+    @if(session('success'))
+    Swal.fire({
+        icon: 'success',
+        title: '{{ session('success') }}',
+        showConfirmButton: false,
+        timer: 1500
+    });
+    @endif
+</script>
 @endsection

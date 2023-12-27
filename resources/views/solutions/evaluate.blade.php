@@ -22,7 +22,7 @@
                     <button type="submit" class="btn btn-success">Submit Evaluation</button>
                 </form>
 
-                <a href="{{ route('subjects.tasks.solutions.show', ['subject' => $task->subject->id, 'task' => $task->id, 'solution' => $solution->id]) }}" class="btn btn-primary mt-3">Back to Solution Details</a>
+                <a href="{{ route('subjects.tasks.solutions.show', ['subject' => $task->subject->id, 'task' => $task->id, 'solution' => $solution->id]) }}" class="btn btn-secondary mt-3">Back to Solution Details</a>
             </div>
         </div>
     </div>

@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('solutions', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('task_id');
-            $table->text('description');
+            $table->text('description')->nullable();
             $table->dateTime('submission_date')->nullable();
             $table->string('submitter_name')->nullable();
             $table->string('submitter_email')->nullable();
