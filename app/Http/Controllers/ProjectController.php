@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\SubjectFormRequest;
 use App\Models\Subject;
+use Illuminate\Contracts\Session\Session;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Session as FacadesSession;
 use Illuminate\Validation\Rule;
 use PhpParser\Node\NullableType;
 
@@ -76,5 +78,13 @@ class ProjectController extends Controller
         $this->authorize('access', $subject);
         $subject->delete();
         return redirect('/subjects');
+    }
+
+    public function drop(Subject $subject)
+    {
+        // Add logic to detach the current user from the subject
+        Auth::user()->subjects()->detach($subject);
+
+        return redirect('/subjects')->with('info', 'Subject dropped successfully.');
     }
 }

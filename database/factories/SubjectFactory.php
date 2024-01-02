@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -25,5 +26,14 @@ class SubjectFactory extends Factory
             'credit_value' => $this->faker->numberBetween(1, 5),
             'image_url' => $this->faker->optional()->imageUrl,
         ];
+    }
+
+    public function forTeacher(User $teacher)
+    {
+        return $this->state(function (array $attributes) use ($teacher) {
+            return [
+                'user_id' => $teacher->id,
+            ];
+        });
     }
 }

@@ -9,7 +9,7 @@ class Task extends Model
 {
     use HasFactory;
 
-    public $fillable = ['name', 'description', 'points'];
+    public $fillable = ['name', 'description', 'points', 'deadline'];
 
     public function subject()
     {

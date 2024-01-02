@@ -22,7 +22,10 @@ class UpdateTaskRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'name' => 'sometimes|required|min:5', // Allow name to be updated (sometimes required)
+            'description' => 'sometimes|required', // Allow description to be updated (sometimes required)
+            'points' => 'sometimes|required|integer', // Allow points to be updated (sometimes required)
+            'deadline' => 'nullable|date', // Allow updating 'deadline'
         ];
     }
 }

@@ -10,6 +10,7 @@ class TaskPolicy
 {
     public function access(User $user, Task $task)
     {
-        return $user->id === $task->subject->user_id;
+        // Allow access if the user is the owner of the subject or a student enrolled in that subject
+        return $user->id === $task->subject->user_id || $user->subjects->contains($task->subject);
     }
 }

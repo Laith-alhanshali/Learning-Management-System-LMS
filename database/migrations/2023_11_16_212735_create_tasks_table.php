@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('name')->required()->min(5);
             $table->text('description')->required();
             $table->integer('points')->required();
+            $table->timestamp('deadline')->nullable(); // Added deadline column
             $table->timestamps();
             // the subject id field refrenses the id field on the subject table and if subject is deleted, delete its tasks as well
             $table->foreign('subject_id')->references('id')->on('subjects')->onDelete('cascade');

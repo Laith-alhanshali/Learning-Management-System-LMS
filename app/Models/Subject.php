@@ -26,8 +26,17 @@ class Subject extends Model
         return $this->hasMany(Quiz::class);
     }
 
-    public function user()
+    //public function user()
+    //{
+    //    return $this->belongsTo(User::class);
+    //}
+    public function teacher()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function students()
+    {
+        return $this->belongsToMany(User::class);
     }
 }

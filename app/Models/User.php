@@ -20,7 +20,10 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'email_verified_at',
         'password',
+        'remember_token',
+        'is_teacher',
     ];
 
     /**
@@ -45,6 +48,8 @@ class User extends Authenticatable
 
     public function subjects()
     {
-        return $this->hasMany(Subject::class);
+        return $this->is_teacher
+            ? $this->hasMany(Subject::class)
+            : $this->belongsToMany(Subject::class);
     }
 }

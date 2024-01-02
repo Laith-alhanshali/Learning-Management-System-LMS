@@ -12,21 +12,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
-
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
-
         $this->call(UserSeeder::class);
         $this->call(SubjectSeeder::class);
-
-        $this->call(FilterSeeder::class);
         $this->call(TaskSeeder::class);
-
         $this->call(SolutionsSeeder::class);
-        // Attach filters to tasks
-        // $this->call(FilterTaskSeeder::class);
     }
 }

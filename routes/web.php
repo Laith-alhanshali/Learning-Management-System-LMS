@@ -35,3 +35,9 @@ Auth::routes();
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::get('/subjects/{subject}/tasks/{task}/solutions/{solution}/evaluate', [SolutionController::class, 'evaluate'])->name('solutions.evaluate');
 Route::post('/subjects/{subject}/tasks/{task}/solutions/{solution}/upload', [SolutionController::class, 'upload'])->name('solutions.upload');
+Route::post('/subjects/{subject}/drop', [ProjectController::class, 'drop'])->name('subjects.drop');
+Route::get('/subjects/notRegistered', [ProjectController::class, 'notRegistered'])->name('subjects.notRegistered');
+// Route::middleware(['auth'])->group(function () {
+//     // Your routes here
+//     Route::get('/subjects/notRegistered', [ProjectController::class, 'notRegistered'])->name('subjects.notRegistered');
+// });

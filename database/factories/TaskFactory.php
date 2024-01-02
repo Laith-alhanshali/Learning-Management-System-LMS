@@ -20,6 +20,7 @@ class TaskFactory extends Factory
             'name' => $this->faker->lastName,
             'description' => $this->faker->sentence,
             'points' => $this->faker->numberBetween(1, 5),
+            'deadline' => $this->faker->dateTimeBetween('now', '+1 month')->format('Y-m-d H:i'),
         ];
     }
 }

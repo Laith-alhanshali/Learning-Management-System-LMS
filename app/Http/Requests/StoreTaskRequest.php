@@ -25,6 +25,7 @@ class StoreTaskRequest extends FormRequest
             'name' => 'required|min:5',
             'description' => 'required',
             'points' => 'required|integer',
+            'deadline' => 'nullable|date',
         ];
     }
 }

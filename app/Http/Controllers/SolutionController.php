@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Solution;
 use App\Models\Task;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class SolutionController extends Controller
@@ -12,7 +13,7 @@ class SolutionController extends Controller
     {
         $request->validate([
             'comment' => 'required|string',
-            'file' => 'required|mimes:pdf,doc,docx|max:10240',
+            'file' => 'required|mimes:pdf,doc,docx,zip,rar|max:10240',
         ]);
         $task = Task::findOrFail($task);
         $subject = Task::findOrFail($subject);
@@ -74,7 +75,7 @@ class SolutionController extends Controller
     public function upload(Request $request, $subject, $task, $solution)
     {
         $request->validate([
-            'file' => 'required|mimes:pdf,doc,docx|max:10240', // Adjust the validation rules as needed
+            'file' => 'required|mimes:pdf,doc,docx,zip,rar|max:10240',
         ]);
 
         if ($request->hasFile('file')) {
@@ -82,12 +83,16 @@ class SolutionController extends Controller
             $file = $request->file('file');
             $filePath = $file->storeAs('solution_files', $file->getClientOriginalName(), 'public');
 
-            // Update the solution with the file path
+            // Update the solution with the file path and submission date
             $solution->update([
-                'file_path' => $filePath, // Corrected variable name
+                'file_path' => $filePath,
+                'submission_date' => Carbon::now(), // Set the submission date to the current timestamp
             ]);
+
             // Redirect back to the show page with a success message
-            return redirect()->route('subjects.tasks.solutions.show', ['subject' => $subject, 'task' => $task, 'solution' => $solution->id])->with('message', 'File uploaded successfully');
+            return redirect()
+                ->route('subjects.tasks.solutions.show', ['subject' => $subject, 'task' => $task, 'solution' => $solution->id])
+                ->with('success', 'File uploaded successfully');
         } else {
             return response()->json(['message' => 'File upload failed'], 500);
         }

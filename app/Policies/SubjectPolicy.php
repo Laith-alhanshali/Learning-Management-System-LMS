@@ -18,6 +18,12 @@ class SubjectPolicy
 
     public function access(User $user, Subject $subject)
     {
-        return $user->id === $subject->user_id;
+        if ($user->is_teacher) {
+            // Teachers can only access their own subjects
+            return $user->id === $subject->teacher->id;
+        }
+
+        // Students can access subjects assigned to them
+        return $user->subjects->contains($subject);
     }
 }
