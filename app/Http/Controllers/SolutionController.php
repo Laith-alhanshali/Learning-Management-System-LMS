@@ -86,7 +86,7 @@ class SolutionController extends Controller
             // Update the solution with the file path and submission date
             $solution->update([
                 'file_path' => $filePath,
-                'submission_date' => Carbon::now(), // Set the submission date to the current timestamp
+                'submission_date' => now()->format('Y-m-d H:i'), // Format the submission date
             ]);
 
             // Redirect back to the show page with a success message

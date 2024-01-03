@@ -15,11 +15,15 @@
 
             {{-- Edit Button (visible only for teachers) --}}
             @if (Auth::user()->is_teacher)
-            <a href="{{ route('tasks.edit', ['task' => $task->id]) }}" class="btn btn-warning">Edit</a>
+                @if (now() < $task->deadline)
+                    <a href="{{ route('tasks.edit', ['task' => $task->id]) }}" class="btn btn-warning">Edit</a>
+                @else
+                    <a href="{{ route('tasks.edit', ['task' => $task->id]) }}" class="btn btn-warning">Extend Deadline</a>
+                @endif
             @endif
 
-            {{-- Upload Solution Form (visible only for students) --}}
-            @if (!Auth::user()->is_teacher)
+            {{-- Upload Solution Form (visible only for students and if the deadline is not expired) --}}
+            @if (!Auth::user()->is_teacher && now() < $task->deadline)
             <form action="{{ route('subjects.tasks.solutions.store', ['subject' => $task->subject->id, 'task' => $task->id]) }}" method="post" enctype="multipart/form-data">
                 @csrf
                 <div class="mb-3">
@@ -31,7 +35,14 @@
                     <input type="file" name="file" id="file" accept=".pdf, .doc, .docx, .zip, .rar">
                 </div>
                 <button type="submit" class="btn btn-success">Upload Solution</button>
+                <input type="hidden" name="submission_date" value="{{ now() }}">
             </form>
+            @else
+            @if (now() > $task->deadline)
+                <div class="alert alert-danger mt-3" role="alert">
+                    The deadline for this task has expired.
+                </div>
+            @endif
             @endif
 
             {{-- Solutions Section (visible for both teachers and students) --}}
@@ -86,7 +97,6 @@
                 @endif
                 @endforeach
             </div>
-
         </div>
     </div>
 </div>

@@ -28,11 +28,11 @@ class SolutionsSeeder extends Seeder
                 $solution = Solution::factory()->create([
                     'task_id' => $task->id,
                     'description' => $faker->sentence,
-                    'submission_date' => now(),
+                    'submission_date' => $faker->dateTimeBetween('now', '+1 month')->format('Y-m-d H:i'),
                     'submitter_name' => $user->name,
                     'submitter_email' => $user->email,
                     'evaluation_points' => $faker->optional(0.3, null)->numberBetween(1, 10),
-                    'evaluation_time' => now(),
+                    'evaluation_time' => $faker->dateTimeBetween('now', '+1 month')->format('Y-m-d H:i'),
                 ]);
             }
         }

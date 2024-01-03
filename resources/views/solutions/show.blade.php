@@ -9,7 +9,7 @@
                 <li class="list-group-item"><strong>Description:</strong> {{ $solution->description }}</li>
                 <li class="list-group-item"><strong>Submitter Name:</strong> {{ $solution->submitter_name }}</li>
                 <li class="list-group-item"><strong>Submitter Email:</strong> {{ $solution->submitter_email }}</li>
-                <li class="list-group-item"><strong>Submission Date:</strong> {{ $solution->submission_date }}</li>
+                <li class="list-group-item"><strong>Submission Date:</strong> {{ $solution->submission_date ? \Carbon\Carbon::parse($solution->submission_date)->format('Y-m-d H:i') : 'Not available' }}</li>
                 @if ($solution->evaluation_points)
                     <li class="list-group-item"><strong>Evaluation points:</strong> {{ $solution->evaluation_points }}</li>
                 @endif

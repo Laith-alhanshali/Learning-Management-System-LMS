@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('task_id');
             $table->text('description')->nullable();
-            $table->timestamp('submission_date')->nullable();
+            $table->dateTime('submission_date')->nullable();
             $table->string('submitter_name')->nullable();
             $table->string('submitter_email')->nullable();
             $table->integer('evaluation_points')->nullable();

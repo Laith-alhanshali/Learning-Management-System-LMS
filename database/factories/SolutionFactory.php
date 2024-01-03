@@ -22,11 +22,11 @@ class SolutionFactory extends Factory
         return [
             'task_id' => rand(1, 10), // Adjust the range as needed
             'description' => $this->faker->sentence,
-            'submission_date' => now(),
+            'submission_date' => $this->faker->dateTimeBetween('now', '+1 month')->format('Y-m-d H:i'),
             'submitter_name' => $this->faker->name,
             'submitter_email' => $this->faker->unique()->safeEmail,
             'evaluation_points' => $this->faker->optional()->numberBetween(1, 10), // Allow null with optional()
-            'evaluation_time' => now(),
+            'evaluation_time' => $this->faker->dateTimeBetween('+1 month', '+2 month')->format('Y-m-d H:i'),
             'file_path' => null,
         ];
     }
