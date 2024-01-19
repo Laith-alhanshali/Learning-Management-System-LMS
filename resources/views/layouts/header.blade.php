@@ -19,9 +19,12 @@
                     @if (Auth::user()->is_teacher)
                     <a class="nav-link" href="/subjects/create">Create Subject</a>
                     @else
-                    <a class="nav-link" href="{{ route('subjects.notRegistered') }}">Register for Subject</a>
+                    <a class="nav-link" href="{{ route('subjects.register') }}">Register for Subject</a>
                     @endif
                     @endauth
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('contact.index') }}">Contact</a>
                 </li>
 
             </ul>

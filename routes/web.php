@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ContactController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\QuizController;
@@ -25,19 +26,17 @@ Route::get('/', function () {
     ]);
 });
 
-Route::resource('subjects', ProjectController::class)->middleware('auth');//middleware will only allow authorized users to access // /subjects will be handled by projectController class.
-Route::resource('subjects.tasks', TaskController::class)->shallow()->middleware('auth');
-Route::resource('subjects.tasks.solutions', SolutionController::class)->middleware('auth');
-Route::resource('subjects.quizzes', QuizController::class)->shallow()->middleware('auth');
-
-Auth::routes();
-
+Route::get('/subjects/register', [ProjectController::class, 'showRegisterForm'])->name('subjects.register')->middleware('auth');
+Route::post('/subjects/register', [ProjectController::class, 'registerSubject'])->middleware('auth');
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::get('/subjects/{subject}/tasks/{task}/solutions/{solution}/evaluate', [SolutionController::class, 'evaluate'])->name('solutions.evaluate');
 Route::post('/subjects/{subject}/tasks/{task}/solutions/{solution}/upload', [SolutionController::class, 'upload'])->name('solutions.upload');
 Route::post('/subjects/{subject}/drop', [ProjectController::class, 'drop'])->name('subjects.drop');
-Route::get('/subjects/notRegistered', [ProjectController::class, 'notRegistered'])->name('subjects.notRegistered');
-// Route::middleware(['auth'])->group(function () {
-//     // Your routes here
-//     Route::get('/subjects/notRegistered', [ProjectController::class, 'notRegistered'])->name('subjects.notRegistered');
-// });
+
+Route::resource('subjects', ProjectController::class)->middleware('auth');//middleware will only allow authorized users to access // /subjects will be handled by projectController class.
+Route::resource('subjects.tasks', TaskController::class)->shallow()->middleware('auth');
+Route::resource('subjects.tasks.solutions', SolutionController::class)->middleware('auth');
+Route::resource('subjects.quizzes', QuizController::class)->shallow()->middleware('auth');
+Route::resource('contact', ContactController::class)->only(['index'])->names('contact');
+
+Auth::routes();

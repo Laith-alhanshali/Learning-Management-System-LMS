@@ -87,4 +87,21 @@ class ProjectController extends Controller
 
         return redirect('/subjects')->with('info', 'Subject dropped successfully.');
     }
+
+    public function showRegisterForm()
+    {
+        $availableSubjects = Subject::whereNotIn('id', auth()->user()->subjects->pluck('id'))->get();
+
+        return view('subjects.register', ['availableSubjects' => $availableSubjects]);
+    }
+
+
+    public function registerSubject(Request $request)
+    {
+        $subjectId = $request->input('subject_id'); // Assuming 'subject_id' is the name of the form field
+        Auth::user()->subjects()->attach($subjectId);
+
+        return redirect()->route('subjects.show', ['subject' => $subjectId])
+            ->with('success', 'You have successfully registered for the subject.');
+    }
 }

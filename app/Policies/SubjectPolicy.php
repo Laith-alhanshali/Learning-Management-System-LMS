@@ -23,7 +23,7 @@ class SubjectPolicy
             return $user->id === $subject->teacher->id;
         }
 
-        // Students can access subjects assigned to them
-        return $user->subjects->contains($subject);
+        // Students can access subjects assigned to them, and can register for non-assinged subjects
+        return true;
     }
 }

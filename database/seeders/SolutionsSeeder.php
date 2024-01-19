@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Faker\Factory as Faker;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -19,6 +20,7 @@ class SolutionsSeeder extends Seeder
      */
     public function run()
     {
+        DB::table('solutions')->truncate();
         $faker = Faker::create();
         $tasks = Task::all();
         $users = User::all();

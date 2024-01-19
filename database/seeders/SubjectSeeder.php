@@ -21,15 +21,6 @@ class SubjectSeeder extends Seeder
         DB::table('subjects')->truncate();
         DB::table('tasks')->truncate();
 
-        // Create subjects and associated tasks
-        // $users = User::all();
-        // foreach ($users as $user) {
-        //     Subject::factory()
-        //         ->for($user)
-        //         ->has(Task::factory()->count(2), 'tasks') // Adjust the count as needed
-        //         ->count(5) // Adjust the count as needed
-        //         ->create();
-        // }
         $users = User::all();
 
         $users->each(function ($user) use ($users) {
@@ -40,10 +31,12 @@ class SubjectSeeder extends Seeder
                     ->hasTasks(3)
                     ->create();
 
-                // Attach students to the subjects created for the teacher
+                // Attach students to a random subset of subjects created for the teacher
+                $randomSubsetSize = rand(5, 8);
+                $randomSubjects = $subjects->shuffle()->take($randomSubsetSize);
                 $students = $users->where('is_teacher', false)->shuffle()->take(3);
-                $students->each(function ($student) use ($subjects) {
-                    $student->subjects()->attach($subjects);
+                $students->each(function ($student) use ($randomSubjects) {
+                    $student->subjects()->attach($randomSubjects);
                 });
             }
         });
