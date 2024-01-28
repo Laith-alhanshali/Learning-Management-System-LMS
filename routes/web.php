@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\PeopleController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\QuizController;
@@ -28,6 +29,8 @@ Route::get('/', function () {
 
 Route::get('/subjects/register', [ProjectController::class, 'showRegisterForm'])->name('subjects.register')->middleware('auth');
 Route::post('/subjects/register', [ProjectController::class, 'registerSubject'])->middleware('auth');
+Route::get('/subjects/{subject}/tasks', [TaskController::class, 'index'])->name('tasks.index');
+Route::get('/subjects/{subject}/people', [PeopleController::class, 'index'])->name('people.index');
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::get('/subjects/{subject}/tasks/{task}/solutions/{solution}/evaluate', [SolutionController::class, 'evaluate'])->name('solutions.evaluate');
 Route::post('/subjects/{subject}/tasks/{task}/solutions/{solution}/upload', [SolutionController::class, 'upload'])->name('solutions.upload');

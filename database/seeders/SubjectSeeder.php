@@ -34,9 +34,11 @@ class SubjectSeeder extends Seeder
                 // Attach students to a random subset of subjects created for the teacher
                 $randomSubsetSize = rand(5, 8);
                 $randomSubjects = $subjects->shuffle()->take($randomSubsetSize);
-                $students = $users->where('is_teacher', false)->shuffle()->take(3);
+                $students = $users->where('is_teacher', false)->shuffle()->take(10);
                 $students->each(function ($student) use ($randomSubjects) {
-                    $student->subjects()->attach($randomSubjects);
+                    // Register each student for at least 2 subjects and up to 10 subjects
+                    $subjectsToAttach = $randomSubjects->take(rand(2, 10));
+                    $student->subjects()->attach($subjectsToAttach);
                 });
             }
         });

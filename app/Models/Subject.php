@@ -37,6 +37,6 @@ class Subject extends Model
 
     public function students()
     {
-        return $this->belongsToMany(User::class);
+        return $this->belongsToMany(User::class)->where('is_teacher', false);
     }
 }

@@ -15,7 +15,7 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         DB::table('users')->truncate();
-        User::factory()->count(1)->create(['is_teacher' => true]);
-        User::factory()->count(10)->create();
+        User::factory()->count(5)->create(['is_teacher' => true]);
+        User::factory()->count(30)->create(['is_teacher' => false]);
     }
 }

@@ -12,9 +12,14 @@ class TaskController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Subject $subject)
     {
-        //
+        // Assuming there's a relationship between Subject and Task
+        // Adjust the relationship method and view accordingly
+
+        $tasks = $subject->tasks;
+
+        return view('subjects.tasks', compact('subject', 'tasks'));
     }
 
     /**
