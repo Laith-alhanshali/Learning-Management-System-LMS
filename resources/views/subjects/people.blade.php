@@ -1,9 +1,8 @@
 <!-- students.blade.php -->
 
-@extends('layouts.main')
-@section('content')
+@extends('layouts.subject-layout')
+@section('page')
 <div class="d-flex">
-    @include('layouts.side-navbar')
     <!-- Main Content -->
     <div class="main-content flex-grow-1">
         <div class="container-fluid py-5">

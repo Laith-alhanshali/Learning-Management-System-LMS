@@ -1,9 +1,8 @@
-@extends('layouts.main')
-@section('content')
-<div class="d-flex">
-    @include('layouts.side-navbar')
+@extends('layouts.subject-layout')
+@section('page')
+
     <!-- Main Content -->
-    <div class="container main-content flex-grow-1">
+    <div class="main-content">
         <div class="container-fluid py-5">
             <div class="d-flex align-items-center justify-content-start mb-3">
                 <button type="button" id="courseMenuToggle" class="btn btn-outline-primary toggle-btn mr-3">
@@ -20,7 +19,6 @@
                 </div>
                 <div class="col-md-8">
                     <h1 class="display-4">{{ $subject->name }}</h1>
-                    <p class="lead">{{ $subject->description }}</p>
                     <ul class="list-unstyled">
                         <li class="mb-2">
                             <strong class="text-primary">Code:</strong> {{ $subject->subject_code }}
@@ -35,6 +33,9 @@
                             <strong class="text-warning">Last modification:</strong> {{ $subject->updated_at->diffForHumans() }}
                         </li>
                     </ul>
+                </div>
+                <div>
+                <p class="lead">{!! $subject->description !!}</p>
                 </div>
             </div>
 
@@ -95,11 +96,11 @@
             </div>
         </div>
     </div>
-</div>
 <script>
     document.getElementById('courseMenuToggle').addEventListener('click', function() {
         const sideNav = document.getElementById('sideNav');
         sideNav.classList.toggle('active');
+        // sideNav.style.width('0px');
     });
 </script>
 @endsection

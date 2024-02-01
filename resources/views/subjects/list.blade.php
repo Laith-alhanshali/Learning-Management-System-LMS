@@ -16,7 +16,6 @@
                 </div>
                 <div class="card-body position-relative text-dark"> <!-- Set text color to dark -->
                     <h5 class="card-title">{{ $subject['name'] }}</h5>
-                    <p class="card-text">{{ $subject['description'] }}</p>
                     <p class="card-text"><small class="text-muted">Last updated {{ $subject->updated_at->diffForHumans() }}</small></p>
                     <p class="card-text"><small class="text-muted">Credit value {{ $subject->credit_value }}</small></p>
                     <a href="/subjects/{{ $subject['id'] }}" class="btn btn-primary stretched-link">Open</a>

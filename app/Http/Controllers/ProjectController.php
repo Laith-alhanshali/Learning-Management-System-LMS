@@ -55,10 +55,8 @@ class ProjectController extends Controller
 
     public function update(Subject $subject, Request $request)
     {
-        // $subject = Subject::find($id);
         $validated_data = $request->validate([
             'name' => 'required',
-            'description' => 'nullable',
             'subject_code' => [
                 'required',
                 'regex:/^IP-\d{3}[A-Za-z]{3}$/',
@@ -67,6 +65,10 @@ class ProjectController extends Controller
             'credit_value' => 'required|integer',
             'image_url' => 'nullable|url',
         ]);
+
+        // Update the description with the content from TinyMCE
+        $validated_data['description'] = $request->input('editor_description');
+
         $this->authorize('access', $subject);
         $subject->update($validated_data);
         return redirect('/subjects');

@@ -13,11 +13,12 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
     <title>Learning Management System</title>
+    <x-head.tinymce-config/>
 </head>
 
 @include('layouts.header')
 
-<body>
+<body style="overflow: hidden; height: 100vh;">
 
     @yield('content')
 

@@ -70,7 +70,8 @@
     }
 
     .side-nav.active {
-        transform: translateX(-250px);
+        width: 0px;
+        visibility: hidden;
     }
 
     .nav-link {
