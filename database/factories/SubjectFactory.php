@@ -21,7 +21,7 @@ class SubjectFactory extends Factory
 
         return [
             'name' => $this->faker->lastName,
-            'description' => $this->faker->optional()->sentence,
+            'description' => $this->faker->optional()->paragraph(),
             'subject_code' => $subjectCode,
             'credit_value' => $this->faker->numberBetween(1, 5),
             'image_url' => $this->faker->optional()->imageUrl,

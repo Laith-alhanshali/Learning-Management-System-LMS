@@ -2,7 +2,18 @@
 
 @section('content')
 <div class="container mt-5">
-    <div class="row row-cols-1 row-cols-md-4 g-4">
+    <div class="d-flex justify-content-end mb-3"> <!-- Align the dropdown to the right -->
+        <div class="form-group">
+            <label for="sortSelect">Sort by:</label>
+            <select id="sortSelect" class="form-control">
+                <option value="credit_value">Credit Value</option>
+                <option value="created_at">Created At</option>
+                <option value="updated_at">Updated At</option>
+                <option value="name">Name</option>
+            </select>
+        </div>
+    </div>
+    <div class="row row-cols-1 row-cols-md-4 g-4" id="subjectCards">
         @foreach($subjects as $subject)
         <div class="col">
             <div class="card h-100 border-0 shadow">
@@ -84,4 +95,42 @@
         border-color: #545b62;
     }
 </style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const sortSelect = document.getElementById('sortSelect');
+        const subjectCards = document.getElementById('subjectCards');
+
+        sortSelect.addEventListener('change', function() {
+            const sortBy = this.value;
+            const sortedSubjects = [...subjectCards.children].sort((a, b) => {
+                const aValue = getSortValue(a, sortBy);
+                const bValue = getSortValue(b, sortBy);
+                if (sortBy === 'name') {
+                    return aValue.localeCompare(bValue);
+                } else {
+                    return aValue - bValue; // Compare numeric values directly for credit value
+                }
+            });
+            subjectCards.innerHTML = '';
+            sortedSubjects.forEach(subject => subjectCards.appendChild(subject));
+        });
+
+        function getSortValue(subjectCard, sortBy) {
+            switch(sortBy) {
+                case 'name':
+                    return subjectCard.querySelector('.card-title').innerText.toLowerCase();
+                case 'credit_value':
+                    return parseInt(subjectCard.querySelector('.credit-value').innerText);
+                case 'created_at':
+                    return new Date(subjectCard.querySelector('.created-at').innerText);
+                case 'updated_at':
+                    return new Date(subjectCard.querySelector('.updated-at').innerText);
+                default:
+                    return '';
+            }
+        }
+    });
+</script>
+
 @endsection

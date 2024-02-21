@@ -1,7 +1,12 @@
 @extends('layouts.main')
-
 @section('content')
 <div class="container py-3">
+    <style>
+      body {
+        overflow: auto !important;
+        height: auto !important;
+      }
+    </style>
   <h2>New Subject</h2>
   <form action="/subjects" method="post">
     @csrf
@@ -17,7 +22,7 @@
 
     <div class="form-group">
       <label for="description">Description</label>
-      <textarea name="description" class="form-control @error('description') is-invalid @enderror" id="description" rows="3">{{old('description', '')}}</textarea>
+      <x-forms.tinymce-editor name="description" :content="old('description')" />
       @error('description')
       <div class="invalid-feedback">
         {{$message}}

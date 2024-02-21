@@ -39,4 +39,14 @@ class Subject extends Model
     {
         return $this->belongsToMany(User::class)->where('is_teacher', false);
     }
+
+    public function announcements()
+    {
+        return $this->hasMany(Announcement::class);
+    }
+
+    public function files()
+    {
+        return $this->hasMany(File::class);
+    }
 }

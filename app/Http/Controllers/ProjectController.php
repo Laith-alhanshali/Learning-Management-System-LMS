@@ -13,19 +13,27 @@ use PhpParser\Node\NullableType;
 
 class ProjectController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        // $subjects = Subject::all();
+        $sort = $request->query('sort', 'default');
+
+        switch ($sort) {
+            case 'name':
+                $subjects = Subject::orderBy('name')->get();
+                break;
+            default:
+                $subjects = Auth::user()->subjects;
+                break;
+        }
 
         return view('subjects.list', [
-            'subjects' => Auth::user()->subjects, // select the subject that belong to this authenticated user
+            'subjects' => $subjects,
         ]);
     }
 
     public function show(Subject $subject)
     {
-        // $subject = Subject::findOrFail($id);
-        $this->authorize('access', $subject); // only if this is true, continue to the view
+        $this->authorize('access', $subject);
         return view('subjects.show', [
             'subject' => $subject,
         ]);
@@ -38,9 +46,7 @@ class ProjectController extends Controller
 
     public function store(SubjectFormRequest $request)
     {
-        // Subject::create($request->validated());
         Auth::user()->subjects()->create($request->validated());
-        // return view('subjects.show'); // shows the subjects/show.blade.php
         return redirect('/subjects');
     }
 
@@ -71,7 +77,7 @@ class ProjectController extends Controller
 
         $this->authorize('access', $subject);
         $subject->update($validated_data);
-        return redirect('/subjects');
+        return view('subjects.show', ['subject' => $subject]);
     }
 
     public function destroy(Subject $subject)
@@ -100,10 +106,14 @@ class ProjectController extends Controller
 
     public function registerSubject(Request $request)
     {
-        $subjectId = $request->input('subject_id'); // Assuming 'subject_id' is the name of the form field
-        Auth::user()->subjects()->attach($subjectId);
+        $subjectId = $request->input('subject_id');
+        $studentId = $request->input('student_id');
+
+        // Attach the student to the subject
+        $subject = Subject::findOrFail($subjectId);
+        $subject->students()->attach($studentId);
 
         return redirect()->route('subjects.show', ['subject' => $subjectId])
-            ->with('success', 'You have successfully registered for the subject.');
+            ->with('success', 'Student has been successfully registered for the subject.');
     }
 }

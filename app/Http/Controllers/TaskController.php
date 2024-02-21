@@ -7,6 +7,8 @@ use App\Http\Requests\StoreTaskRequest;
 use App\Http\Requests\UpdateTaskRequest;
 use App\Models\Subject;
 
+use function Laravel\Prompts\confirm;
+
 class TaskController extends Controller
 {
     /**
@@ -34,11 +36,11 @@ class TaskController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Subject $subject, StoreTaskRequest $request)// these parameters come from the url
+    public function store(Subject $subject, StoreTaskRequest $request) // these parameters come from the url
     {
         $this->authorize('access', $subject);
         $subject->tasks()->create($request->validated());
-        return redirect()->route('subjects.show', ['subject' =>$subject->id]);
+        return redirect()->route('subjects.show', ['subject' => $subject->id]);
     }
 
     /**
@@ -47,7 +49,8 @@ class TaskController extends Controller
     public function show(Task $task)
     {
         $this->authorize('access', $task);
-        return view('tasks.show', ['task' => $task]);
+        $subject = $task->subject;
+        return view('tasks.show', compact('task', 'subject'));
     }
 
     /**
@@ -56,7 +59,8 @@ class TaskController extends Controller
     public function edit(Task $task)
     {
         $this->authorize('access', $task);
-        return view('tasks.edit', ['task' => $task]);
+        $subject = $task->subject;
+        return view('tasks.edit', compact('task', 'subject'));
     }
 
     /**
@@ -64,9 +68,9 @@ class TaskController extends Controller
      */
     public function update(StoreTaskRequest $request, Task $task)
     {
+        dd($request);
         $task->update($request->validated());
         return redirect()->route('subjects.show', ['subject' => $task->subject_id]);
-        // ('subjects.show', ['subject' => $task->subject_id]); check the php artisan route:list to know what is needed and how to use.
     }
 
     /**
@@ -75,5 +79,11 @@ class TaskController extends Controller
     public function destroy(Task $task)
     {
         $this->authorize('access', $task);
+        $subject = $task->subject;
+        $tasks = $subject->tasks;
+        $task->delete();
+        session()->flash('success', 'Task deleted successfully.');
+        return view('subjects.tasks', compact('subject', 'tasks'));
+        // return redirect()->route('subjects.tasks', compact('subject', 'task'))->with('success', 'Task and its solutions have been deleted successfully.');
     }
 }

@@ -1,6 +1,6 @@
-@extends('layouts.main')
+@extends('layouts.subject-layout')
 
-@section('content')
+@section('page')
 <div class="container">
     <div class="card mt-4">
         <div class="card-body">
@@ -11,7 +11,7 @@
                 <li class="list-group-item"><strong>Submission Date:</strong> {{ $solution->submission_date }}</li>
             </ul>
 
-            <form method="post" action="{{ route('subjects.tasks.solutions.update', ['subject' => $task->subject->id, 'task' => $task->id, 'solution' => $solution->id]) }}">
+            <form method="post" action="{{ route('solutions.update', ['solution' => $solution->id]) }}">
                 @csrf
                 @method('PUT')
 

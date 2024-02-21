@@ -1,6 +1,6 @@
-@extends('layouts.main')
-@section('content')
-<div class="container py-3">
+@extends('layouts.subject-layout')
+@section('page')
+<div class="container py-3" style="margin-bottom: 40px;">
     <h2>Edit Subject</h2>
     <form action="/subjects/{{$subject['id']}}" method="post">
         @csrf
@@ -17,7 +17,7 @@
 
         <div class="form-group">
             <label for="editor_description">Description</label>
-            <x-forms.tinymce-editor :content="old('editor_description', $subject['description'])" />
+            <x-forms.tinymce-editor name="editor_description" :content="old('editor_description', $subject->description ?? '')" />
             @error('editor_description')
             <div class="invalid-feedback">
                 {{ $message }}

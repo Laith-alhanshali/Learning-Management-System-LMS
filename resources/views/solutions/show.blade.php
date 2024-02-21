@@ -1,6 +1,6 @@
-@extends('layouts.main')
+@extends('layouts.subject-layout')
 
-@section('content')
+@section('page')
 <div class="container mt-4">
     <div class="card">
         <div class="card-body">
@@ -23,13 +23,43 @@
             @if ($solution->file_path)
                 <a href="#" class="btn btn-info mt-3" id="downloadLink">Download Solution</a>
             @endif
+            @if (Auth::user()->is_teacher && $solution->evaluation_points !== null)
+                <button type="button" class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#modifyGradeModal">
+                    Modify Grade
+                </button>
+            @endif
+            <div class="modal fade" id="modifyGradeModal" tabindex="-1" aria-labelledby="modifyGradeModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="modifyGradeModalLabel">Modify Grade</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="modifyGradeForm" action="{{ route('solutions.update', ['solution' => $solution->id]) }}" method="POST">
+                                @csrf
+                                @method('PUT')
+                                <div class="mb-3">
+                                    <label for="evaluation_points" class="form-label">Current Grade:</label>
+                                    <input type="text" class="form-control" value="{{ $solution->evaluation_points }}" disabled>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="new_evaluation_points" class="form-label">New Grade:</label>
+                                    <input type="number" class="form-control" id="evaluation_points" name="evaluation_points" value="{{ $solution->evaluation_points }}" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
-    document.getElementById('downloadLink').addEventListener('click', function (event) {
+    document.getElementById('downloadLink').addEventListener('click', function(event) {
         event.preventDefault(); // Prevent the default behavior of the link
 
         // Trigger the download
@@ -52,7 +82,7 @@
                 downloadLink.click();
 
                 // Add a delay before showing the success popup
-                setTimeout(function () {
+                setTimeout(function() {
                     Swal.fire({
                         icon: 'success',
                         title: 'File downloaded successfully!',
@@ -71,6 +101,49 @@
                 });
             });
     });
-</script>
 
+    // Handle form submission
+    document.getElementById('modifyGradeForm').addEventListener('submit', function(event) {
+        event.preventDefault(); // Prevent the default form submission
+
+        // Submit the form via AJAX
+        var formData = new FormData(this);
+        fetch(this.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                },
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // If the update is successful, close the modal and show a success message
+                    var modifyGradeModal = bootstrap.Modal.getInstance(document.getElementById('modifyGradeModal'));
+                    modifyGradeModal.hide();
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Grade modified successfully',
+                    }).then((result) => {
+                        // Reload the page after the modal is closed
+                        location.reload();
+                    });
+                } else {
+                    // If there's an error, show an error message
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: data.message,
+                    });
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Unexpected error. Please try again.',
+                });
+            });
+    });
+</script>
 @endsection

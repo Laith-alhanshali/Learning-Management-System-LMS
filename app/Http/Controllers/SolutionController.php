@@ -31,18 +31,20 @@ class SolutionController extends Controller
             'submitter_name' => $user->name,
             'submitter_email' => $user->email,
             'file_path' => $filePath,
+            'submission_date' => Carbon::now(), // Add the submission date
         ]);
         return redirect()->route('tasks.show', ['subject' => $subject->id, 'task' => $task->id])->with('success', 'Solution uploaded successfully!');
     }
 
 
-    public function show($subject, $task, $solution)
+    public function show($solution)
     {
         $taskModel = $solution->task;
-
+        $subject = $solution->task->subject;
         return view('solutions.show', [
             'task' => $taskModel,
             'solution' => $solution,
+            'subject' => $subject,
         ]);
     }
 
@@ -52,13 +54,15 @@ class SolutionController extends Controller
         // Assuming you have a relationship named 'task' in your Solution model
         $this->authorize('access', $solution);
         $taskModel = Task::findOrFail($task);
+        $subject = $solution->task->subject;
         return view('solutions.evaluate', [
             'task' => $taskModel,
             'solution' => $solution,
+            'subject' => $subject
         ]);
     }
 
-    public function update(Request $request, $subject, $task, $solution)
+    public function update(Request $request, $solution)
     {
         $this->authorize('access', $solution);
         $request->validate([
@@ -69,7 +73,7 @@ class SolutionController extends Controller
             'evaluation_points' => $request->evaluation_points,
         ]);
 
-        return redirect()->route('subjects.tasks.solutions.show', ['subject' => $subject, 'task' => $task, 'solution' => $solution->id])->with('success', 'Evaluation updated successfully');
+        return redirect()->route('solutions.show', ['solution' => $solution->id])->with('success', 'Grade modified successfully');
     }
 
     public function upload(Request $request, $subject, $task, $solution)
@@ -91,7 +95,7 @@ class SolutionController extends Controller
 
             // Redirect back to the show page with a success message
             return redirect()
-                ->route('subjects.tasks.solutions.show', ['subject' => $subject, 'task' => $task, 'solution' => $solution->id])
+                ->route('solutions.show', ['subject' => $subject, 'task' => $task, 'solution' => $solution->id])
                 ->with('success', 'File uploaded successfully');
         } else {
             return response()->json(['message' => 'File upload failed'], 500);

@@ -1,6 +1,15 @@
 @extends('layouts.main')
 
 @section('content')
+<body class="register-body">
+<style>
+    /* Add this style to your CSS file */
+.register-body {
+    overflow-y: auto !important;
+    height: calc(100vh - 3.5rem) !important;
+}
+
+</style>
 <div class="container mt-5">
     <div class="row row-cols-1 row-cols-md-4 g-4">
         @foreach($availableSubjects as $subject)
@@ -16,7 +25,7 @@
                 </div>
                 <div class="card-body position-relative text-dark">
                     <h5 class="card-title">{{ $subject->name }}</h5>
-                    <p class="card-text">{{ $subject->description }}</p>
+                    <p class="card-text">{!! $subject->description !!}</p>
                     <p class="card-text"><small class="text-muted">Last updated {{ $subject->updated_at->diffForHumans() }}</small></p>
                     <p class="card-text"><small class="text-muted">Credit value {{ $subject->credit_value }}</small></p>
                     <div class="button-group">
@@ -35,6 +44,7 @@
 </div>
 
 <style>
+    
     /* Existing Styles */
     .card {
         transition: transform 0.3s;

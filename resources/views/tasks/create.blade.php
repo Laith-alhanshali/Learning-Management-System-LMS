@@ -1,6 +1,6 @@
-@extends('layouts.main')
+@extends('layouts.subject-layout')
 
-@section('content')
+@section('page')
 
 <div class="container py-5">
     <div class="card shadow-lg p-4">
@@ -19,7 +19,7 @@
 
             <div class="mb-3">
                 <label for="description" class="form-label">Task description</label>
-                <textarea class="form-control @error('description') is-invalid @enderror" id="description" name="description" rows="3">{{ old('description') }}</textarea>
+                <x-forms.tinymce-editor name="description" :content="old('description')" />
                 @error('description')
                 <div class="invalid-feedback">
                     {{ $message }}

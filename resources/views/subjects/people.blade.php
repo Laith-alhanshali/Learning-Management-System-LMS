@@ -6,22 +6,46 @@
     <!-- Main Content -->
     <div class="main-content flex-grow-1">
         <div class="container-fluid py-5">
-            <div class="d-flex align-items-center justify-content-start mb-3">
-                <button type="button" id="courseMenuToggle" class="btn btn-outline-primary toggle-btn mr-3">
-                    <i class="fas fa-bars"></i>
-                </button>
-                <span class="subject-header">
-                    {{$subject->created_at->format('Y-m-d')}} - {{ $subject->subject_code }} - {{ $subject->name }}
-                </span>
-            </div>
             <div class="mt-4">
                 @if (Auth::user()->is_teacher || Auth::user()->subjects->contains($subject))
+                <!-- Add Student Button -->
+                <div class="mb-3">
+                    <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#addStudentModal">Add Student</button>
+                </div>
+                <!-- Registered Students -->
                 <div class="list-group">
+                    <!-- Authenticated User -->
+                    <div class="list-group-item list-group-item-action rounded shadow-sm mb-3" data-bs-toggle="modal" data-bs-target="#userModal" data-user-id="{{ Auth::id() }}" data-user-name="{{ Auth::user()->name }}" data-user-role="{{ Auth::user()->is_teacher ? 'Teacher' : 'Student' }}" data-user-created="{{ Auth::user()->created_at }}" data-user-updated="{{ Auth::user()->updated_at }}">
+                        <div class="d-flex justify-content-start align-items-center">
+                            <!-- User Icon -->
+                            <i class="fa-solid fa-user me-3"></i>
+                            <div>
+                                <span class="fw-bold">{{ Auth::user()->name }}</span>
+                                @if (Auth::user()->is_teacher)
+                                <span class="badge bg-primary">Teacher</span>
+                                @else
+                                <span class="badge bg-secondary">Student</span>
+                                @endif
+                            </div>
+                        </div>
+                        <!-- Add any additional user details here -->
+                    </div>
+
+                    <!-- Other Students -->
                     @foreach($subject->students as $student)
-                    <div class="list-group-item list-group-item-action rounded shadow-sm mb-3">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <span class="fw-bold">{{ $student->name }}</span>
-                            <!-- Add any additional student information here -->
+                    <div class="list-group-item list-group-item-action rounded shadow-sm mb-3" data-bs-toggle="modal" data-bs-target="#userModal" data-user-id="{{ $student->id }}" data-user-name="{{ $student->name }}" data-user-role="{{ $student->is_teacher ? 'Teacher' : 'Student' }}" data-user-created="{{ $student->created_at }}" data-user-updated="{{ $student->updated_at }}">
+                        <div class="d-flex justify-content-start align-items-center">
+                            <!-- User Icon -->
+                            <i class="far fa-user fa-light me-3"></i>
+                            <div>
+                                <span class="fw-bold">{{ $student->name }}</span>
+                                <!-- Check if the person is a teacher or a student -->
+                                @if ($student->is_teacher)
+                                <span class="badge bg-primary">Teacher</span>
+                                @else
+                                <span class="badge bg-secondary">Student</span>
+                                @endif
+                            </div>
                         </div>
                         <!-- Add any additional student details here -->
                     </div>
@@ -32,9 +56,81 @@
         </div>
     </div>
 </div>
+
+<!-- Add Student Modal -->
+<div class="modal fade" id="addStudentModal" tabindex="-1" aria-labelledby="addStudentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addStudentModalLabel">Add Student to Subject</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- List of Unregistered Students -->
+                <ul class="list-group">
+                    @foreach($allStudents as $student)
+                    @unless($subject->students->contains($student))
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        {{ $student->name }}
+                        <form action="{{ route('subjects.register') }}" method="POST" class="d-inline">
+                            @csrf
+                            <input type="hidden" name="subject_id" value="{{ $subject->id }}">
+                            <input type="hidden" name="student_id" value="{{ $student->id }}">
+                            <button type="submit" class="btn btn-outline-success">Register</button>
+                        </form>
+                    </li>
+                    @endunless
+                    @endforeach
+                </ul>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- User Modal -->
+<div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="userModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="userModalLabel">User Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="d-flex justify-content-start align-items-center mb-3">
+                    <!-- User Icon -->
+                    <i class="far fa-user fa-light fa-3x me-3"></i>
+                    <div>
+                        <p><strong>Name:</strong> <span id="user-name"></span></p>
+                        <p><strong>Role:</strong> <span id="user-role"></span></p>
+                        <p><strong>Created At:</strong> <span id="user-created"></span></p>
+                        <p><strong>Updated At:</strong> <span id="user-updated"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add this script at the end of your students.blade.php view -->
 <script>
-    document.getElementById('courseMenuToggle').addEventListener('click', function() {
-        document.getElementById('sideNav').classList.toggle('active');
+    var userModal = document.getElementById('userModal');
+    userModal.addEventListener('show.bs.modal', function(event) {
+        var button = event.relatedTarget;
+        var userName = button.getAttribute('data-user-name');
+        var userRole = button.getAttribute('data-user-role');
+        var userCreated = new Date(button.getAttribute('data-user-created')).toLocaleString();
+        var userUpdated = new Date(button.getAttribute('data-user-updated')).toLocaleString();
+
+        var modalName = userModal.querySelector('#user-name');
+        var modalRole = userModal.querySelector('#user-role');
+        var modalCreated = userModal.querySelector('#user-created');
+        var modalUpdated = userModal.querySelector('#user-updated');
+
+        modalName.textContent = userName;
+        modalRole.textContent = userRole;
+        modalCreated.textContent = userCreated;
+        modalUpdated.textContent = userUpdated;
     });
 </script>
 @endsection
