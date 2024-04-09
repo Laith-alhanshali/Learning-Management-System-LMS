@@ -1,0 +1,38 @@
+laravel uses node module to generate effictive client side resourse (assets)
+and uses package manager npm (npm install)
+# npm run dev to create the clinet side assets
+============================================
+if you check the web.php there is a new route for the auth process, which uses the HomeController
+that uses middleware authotication, in which only authenticated
+===============================================
+# php artisan migrate:fresh (everytime you have added new migration so it drops old ones and create new)
+
+
+=================================================
+# policy
+php artisan make:policy SubjectPolicy --model=Subject
+this is to protect views and actions that only authorized user can have access to
+in short : create a policy, and create an access method, and use that methed thorugh the $this->authorize()
+
+=================================================
+# authotication
+$this->authorize('access', $solution);
+=================================================
+
+
+
+
+
+
+
+=========================================
+#commands
+php -S 127.0.0.10:80 -t public/
+php artisan db:seed // run the default DB seeder
+php artisan make:policy SubjectPolicy --model=Subject
+php artisan route:list to show each controller method and how it can be linked
+=========================================
+TODO:
+successful or fail popup windows
+quiz create button, and back
+

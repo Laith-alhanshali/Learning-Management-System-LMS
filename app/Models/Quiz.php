@@ -9,15 +9,18 @@ class Quiz extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'name',
-        'description',
-        'deadline',
-        'answer', // Include other attributes as needed
+    protected $fillable = ['title', 'subject_id', 'quiz_deadline', 'quiz_time'];
+
+    protected $dates = [
+        'quiz_deadline',
     ];
 
     public function subject()
     {
         return $this->belongsTo(Subject::class);
+    }
+
+    public function questions() {
+        return $this->hasMany(Question::class);
     }
 }

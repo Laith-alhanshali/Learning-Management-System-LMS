@@ -30,7 +30,6 @@
 
         <div class="mt-4">
             @if (Auth::user()->is_teacher && Auth::user()->id === $subject->teacher->id)
-            <a href="{{ route('subjects.quizzes.create', ['subject' => $subject->id]) }}" class="btn btn-success btn-lg mr-2">Create New Quiz</a>
             <a href="{{ route('subjects.edit', ['subject' => $subject->id]) }}" class="btn btn-info btn-lg mr-2">Edit</a>
             <form action="{{ route('subjects.destroy', ['subject' => $subject->id]) }}" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this subject?');">
                 @csrf

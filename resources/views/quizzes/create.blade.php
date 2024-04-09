@@ -1,50 +1,51 @@
 @extends('layouts.subject-layout')
 
 @section('page')
-<div class="container">
-    <div class="card shadow">
-        <div class="card-header bg-primary text-white">
-            <h2 class="mb-0">Create a New Quiz</h2>
-        </div>
-        <div class="card-body">
-            <form action="{{ route('subjects.quizzes.store', ['subject' => $subject->id]) }}" method="post" id="createQuizForm">
-                @csrf
-                <div class="form-group">
-                    <label for="name">Quiz Name:</label>
-                    <input type="text" name="name" id="name" class="form-control" required>
+
+<div class="container py-5">
+    <div class="card shadow-lg p-4">
+        <h2 class="card-title mb-4">Create Quiz</h2>
+        <form id="quizForm" action="{{ route('quizzes.processTypeSelection', ['subject' => $subject->id]) }}" method="post">
+            @csrf
+            <div class="mb-3">
+                <label for="quiz_title" class="form-label">Quiz Title:</label>
+                <input type="text" class="form-control" id="quiz_title" name="quiz_title">
+            </div>
+            <div class="mb-3">
+                <label for="quiz_deadline" class="form-label">Quiz Deadline:</label>
+                <input type="datetime-local" class="form-control" id="quiz_deadline" name="quiz_deadline">
+            </div>
+            <div class="mb-3">
+                <label for="quiz_time" class="form-label">Quiz Time Limit (minutes):</label>
+                <input type="number" class="form-control" id="quiz_time" name="quiz_time">
+            </div>
+            <div class="mb-3">
+                <label for="quiz_type" class="form-label">Select Quiz Type:</label>
+                <select class="form-control @error('quiz_type') is-invalid @enderror" id="quiz_type" name="quiz_type">
+                    <option value="multiple_choice">Multiple Choice</option>
+                    <option value="essay">Essay</option>
+                    <option value="select_correct">Select Correct Answer</option>
+                    <!-- Add more options for other question types -->
+                </select>
+                @error('quiz_type')
+                <div class="invalid-feedback">
+                    {{ $message }}
                 </div>
-
-                <div class="form-group">
-                    <label for="description">Description:</label>
-                    <textarea name="description" id="description" class="form-control" required></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label for="deadline">Deadline:</label>
-                    <input type="datetime-local" name="deadline" id="deadline" class="form-control" required>
-                </div>
-
-                <!-- Other fields as needed -->
-
-                <button type="submit" class="btn btn-primary">Create Quiz</button>
-            </form>
-        </div>
+                @enderror
+            </div>
+            <button type="submit" class="btn btn-primary">Continue</button>
+        </form>
     </div>
 </div>
+@endsection
 
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+@section('scripts')
 <script>
-    // Check for a success message in the session and show a pop-up if present
-    @if(session('message'))
-        Swal.fire({
-            icon: 'success',
-            title: '{{ session('message') }}',
-            showConfirmButton: false,
-            timer: 1500
-        }).then(() => {
-            // Redirect to the subjects.show page after the pop-up is closed
-            window.location.href = '{{ route("subjects.show", ["subject" => $subject->id]) }}';
-        });
-    @endif
+    document.getElementById('quizForm').addEventListener('submit', function(event) {
+        event.preventDefault(); // Prevent the default form submission
+        
+        // Now submit the form
+        this.submit();
+    });
 </script>
 @endsection

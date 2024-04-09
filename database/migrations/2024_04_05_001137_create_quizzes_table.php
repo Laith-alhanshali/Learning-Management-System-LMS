@@ -9,18 +9,15 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up()
+    public function up(): void
     {
         Schema::create('quizzes', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('subject_id');
-            $table->string('name');
-            $table->string('description');
-            $table->string('deadline');
-            $table->string('answer')->nullable();
-            // Add other quiz-related columns
+            $table->foreignId('subject_id')->constrained()->onDelete('cascade');
+            $table->string('title');
+            $table->dateTime('quiz_deadline')->nullable();
+            $table->integer('quiz_time')->nullable(); // Assuming time in minutes
             $table->timestamps();
-            $table->foreign('subject_id')->references('id')->on('subjects')->onDelete('cascade');
         });
     }
 

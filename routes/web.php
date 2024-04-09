@@ -42,12 +42,22 @@ Route::get('/subjects/{subject}/tasks/{task}/solutions/{solution}/evaluate', [So
 Route::post('/subjects/{subject}/tasks/{task}/solutions/{solution}/upload', [SolutionController::class, 'upload'])->name('solutions.upload');
 Route::post('/subjects/{subject}/drop', [ProjectController::class, 'drop'])->name('subjects.drop');
 
+// Route for handling quiz creation form submission and redirection
+// Route::get('/subjects/{subject}/quizzes/list', [QuizController::class, 'list'])->name('quizzes.list');
+Route::post('/subjects/{subject}/quizzes/process-type-selection', [QuizController::class, 'processTypeSelection'])->name('quizzes.processTypeSelection');
+Route::get('/subjects/{subject}/quizzes/multiple-choice', [QuizController::class, 'createMultipleChoice'])->name('quizzes.createMultipleChoice');
+Route::post('/subjects/{subject}/quizzes/multiple-choice', [QuizController::class, 'storeMultipleChoice'])->name('quizzes.storeMultipleChoice');
+Route::get('/subjects/{subject}/quizzes/essay', [QuizController::class, 'createEssay'])->name('quizzes.createEssay');
+Route::get('/subjects/{subject}/quizzes/select-correct', [QuizController::class, 'createSelectCorrect'])->name('quizzes.createSelectCorrect');
+
 Route::resource('subjects', ProjectController::class)->middleware('auth');//middleware will only allow authorized users to access // /subjects will be handled by projectController class.
 Route::resource('subjects.tasks', TaskController::class)->shallow()->middleware('auth');
 Route::resource('subjects.announcements', AnnouncementController::class)->shallow()->middleware('auth');
 Route::resource('subjects.tasks.solutions', SolutionController::class)->shallow()->middleware('auth');
-Route::resource('subjects.quizzes', QuizController::class)->shallow()->middleware('auth');
 Route::resource('contact', ContactController::class)->only(['index'])->names('contact');
 Route::resource('subjects.files', FileController::class)->shallow()->middleware('auth');
+Route::get('/subjects/{subject}/quizzes', [QuizController::class, 'index'])->name('quizzes.list');
+Route::resource('subjects.quizzes', QuizController::class)->shallow()->middleware('auth');
+
 
 Auth::routes();

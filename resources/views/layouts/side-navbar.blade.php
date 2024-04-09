@@ -6,7 +6,7 @@
             <li class="nav-item"><a href="{{ route('subjects.announcements.index', ['subject' => $subject->id]) }}" class="nav-link text-white"><i class="fas fa-bullhorn"></i> Announcements</a></li>
             <li class="nav-item"><a href="{{ route('people.index', ['subject' => $subject->id]) }}" class="nav-link text-white"><i class="fas fa-users"></i> People</a></li>
             <li class="nav-item"><a href="{{ route('subjects.tasks.index', ['subject' => $subject->id]) }}" class="nav-link text-white"><i class="fas fa-tasks"></i> Tasks</a></li>
-            <li class="nav-item"><a href="/subjects/{{ $subject->id }}/quizzes" class="nav-link text-white"><i class="fas fa-question-circle"></i> Quizzes</a></li>
+            <li class="nav-item"><a href="{{ route('subjects.quizzes.index', ['subject' => $subject->id]) }}" class="nav-link text-white"><i class="fas fa-question-circle"></i> Quizzes</a></li>
             <li class="nav-item"><a href="/subjects/{{ $subject->id }}/grades" class="nav-link text-white"><i class="fas fa-chart-bar"></i> Grades</a></li>
             <li class="nav-item"><a href="/subjects/{{ $subject->id }}/files" class="nav-link text-white"><i class="fas fa-file"></i> Files</a></li>
             <li class="nav-item"><a href="#" class="nav-link text-white"><i class="fas fa-book"></i> Syllabus</a></li>
