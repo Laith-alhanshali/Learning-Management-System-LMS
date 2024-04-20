@@ -49,6 +49,7 @@ Route::get('/subjects/{subject}/quizzes/multiple-choice', [QuizController::class
 Route::post('/subjects/{subject}/quizzes/multiple-choice', [QuizController::class, 'storeMultipleChoice'])->name('quizzes.storeMultipleChoice');
 Route::get('/subjects/{subject}/quizzes/essay', [QuizController::class, 'createEssay'])->name('quizzes.createEssay');
 Route::get('/subjects/{subject}/quizzes/select-correct', [QuizController::class, 'createSelectCorrect'])->name('quizzes.createSelectCorrect');
+Route::post('/subjects/{subject}/quizzes/select-correct', [QuizController::class, 'storeSelectCorrect'])->name('quizzes.storeSelectCorrect');
 
 Route::resource('subjects', ProjectController::class)->middleware('auth');//middleware will only allow authorized users to access // /subjects will be handled by projectController class.
 Route::resource('subjects.tasks', TaskController::class)->shallow()->middleware('auth');
@@ -60,4 +61,5 @@ Route::get('/subjects/{subject}/quizzes', [QuizController::class, 'index'])->nam
 Route::resource('subjects.quizzes', QuizController::class)->shallow()->middleware('auth');
 
 
+Auth::routes();
 Auth::routes();

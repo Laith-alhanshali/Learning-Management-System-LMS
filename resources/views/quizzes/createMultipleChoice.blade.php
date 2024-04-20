@@ -7,13 +7,9 @@
         <h2 class="card-title mb-4">Create Multiple Choice Quiz</h2>
         <form id="multipleChoiceForm" action="{{ route('quizzes.storeMultipleChoice', ['subject' => $subject]) }}" method="post">
             @csrf
-            <!-- <div class="mb-3">
-                <label for="quiz_title" class="form-label">Quiz Title:</label>
-                <input type="text" class="form-control" id="quiz_title" name="quiz_title" value="{{ old('quiz_title') }}" placeholder="Enter quiz title">
-            </div> -->
-            <!-- Question 1 -->
             <input type="hidden" name="quiz_id" value="{{ $quiz->id }}">
-            <h3>{$quiz->id}</h3>
+
+            <!-- Default Question with Options -->
             <div class="card mb-4 question-item">
                 <div class="card-header">
                     <div class="row">
@@ -28,38 +24,45 @@
                 <div class="card-body">
                     <div class="mb-3">
                         <label for="question1">Question:</label>
-                        <textarea class="form-control" id="question1" name="questions[]" rows="3">{{ old('questions.0') }}</textarea>
+                        <textarea class="form-control @error('questions.0') is-invalid @enderror" id="question1" name="questions[]" rows="3">{{ old('questions.0') }}</textarea>
                         @error('questions.0')
-                        <div class="invalid-feedback">
-                            {{ $message }}
-                        </div>
+                        <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
-
-                    <!-- Options for Question 1 -->
+                    <div class="mb-3">
+                        <label for="points1">Points:</label>
+                        <input type="number" class="form-control @error('points.0') is-invalid @enderror" id="points1" name="points[]" value="{{ old('points.0') }}" min="1">
+                        @error('points.0')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
                     <div class="options-container">
                         <div class="option-item mb-3">
-                            <label for="question1_option_a">Option A:</label>
+                            <label for="question1_option_0">Option A:</label>
                             <div class="input-group">
-                                <input type="text" class="form-control" name="options[0][]" value="{{ old('options.0.0') }}">
+                                <input type="text" class="form-control @error('options.0.0') is-invalid @enderror" name="options[0][]" value="{{ old('options.0.0') }}">
+                                <input type="radio" name="correct_option[0]" value="0">
                                 <button type="button" class="btn btn-danger delete-option-btn"><i class="fas fa-trash-alt"></i></button>
                             </div>
+                            @error('options.0.0')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
-
                         <div class="option-item mb-3">
-                            <label for="question1_option_b">Option B:</label>
+                            <label for="question1_option_1">Option B:</label>
                             <div class="input-group">
-                                <input type="text" class="form-control" name="options[0][]" value="{{ old('options.0.1') }}">
+                                <input type="text" class="form-control @error('options.0.1') is-invalid @enderror" name="options[0][]" value="{{ old('options.0.1') }}">
+                                <input type="radio" name="correct_option[0]" value="1">
                                 <button type="button" class="btn btn-danger delete-option-btn"><i class="fas fa-trash-alt"></i></button>
                             </div>
+                            @error('options.0.1')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
                     </div>
-
-                    <!-- Add Option Button for Question 1 -->
-                    <button type="button" class="btn btn-secondary add-option-btn"><i class="fas fa-plus"></i> Add Option</button>
+                    <button type="button" class="btn btn-secondary add-option-btn" data-question-index="0"><i class="fas fa-plus"></i> Add Option</button>
                 </div>
             </div>
-
 
             <!-- Add Question Button -->
             <button type="button" id="addQuestionBtn" class="btn btn-secondary mb-3"><i class="fas fa-plus"></i> Add Question</button>
@@ -71,8 +74,8 @@
 
 <script>
     document.getElementById('addQuestionBtn').addEventListener('click', function() {
-        var questionItems = document.querySelectorAll('.question-item');
-        var newQuestionIndex = questionItems.length;
+        var questionItemsContainer = document.getElementById('multipleChoiceForm');
+        var newQuestionIndex = questionItemsContainer.querySelectorAll('.question-item').length;
 
         // Create a new question item
         var newQuestionItem = document.createElement('div');
@@ -91,35 +94,36 @@
             <div class="card-body">
                 <div class="mb-3">
                     <label for="question${newQuestionIndex + 1}">Question:</label>
-                    <textarea class="form-control" id="question${newQuestionIndex + 1}" name="questions[${newQuestionIndex}]" rows="3"></textarea>
+                    <textarea class="form-control" id="question${newQuestionIndex + 1}" name="questions[]" rows="3"></textarea>
                 </div>
-                
-                <!-- Options for the new question -->
+                <div class="mb-3">
+                    <label for="points${newQuestionIndex + 1}">Points:</label>
+                    <input type="number" class="form-control" id="points${newQuestionIndex + 1}" name="points[]" value="1" min="1">
+                </div>
                 <div class="options-container">
                     <div class="option-item mb-3">
-                        <label for="question${newQuestionIndex + 1}_option_A">Option A:</label>
+                        <label for="question${newQuestionIndex + 1}_option_0">Option A:</label>
                         <div class="input-group">
                             <input type="text" class="form-control" name="options[${newQuestionIndex}][]" value="">
+                            <input type="radio" name="correct_option[${newQuestionIndex}]" value="0">
                             <button type="button" class="btn btn-danger delete-option-btn"><i class="fas fa-trash-alt"></i></button>
                         </div>
                     </div>
-
                     <div class="option-item mb-3">
-                        <label for="question${newQuestionIndex + 1}_option_B">Option B:</label>
+                        <label for="question${newQuestionIndex + 1}_option_1">Option B:</label>
                         <div class="input-group">
                             <input type="text" class="form-control" name="options[${newQuestionIndex}][]" value="">
+                            <input type="radio" name="correct_option[${newQuestionIndex}]" value="1">
                             <button type="button" class="btn btn-danger delete-option-btn"><i class="fas fa-trash-alt"></i></button>
                         </div>
                     </div>
                 </div>
-
-                <!-- Add Option Button for the new question -->
-                <button type="button" class="btn btn-secondary add-option-btn"><i class="fas fa-plus"></i> Add Option</button>
+                <button type="button" class="btn btn-secondary add-option-btn" data-question-index="${newQuestionIndex}"><i class="fas fa-plus"></i> Add Option</button>
             </div>
         `;
 
         // Append the new question item to the form
-        document.getElementById('multipleChoiceForm').insertBefore(newQuestionItem, document.getElementById('addQuestionBtn'));
+        questionItemsContainer.insertBefore(newQuestionItem, document.getElementById('addQuestionBtn'));
 
         // Update indices for existing questions and options
         updateIndices();
@@ -128,15 +132,17 @@
     // Add Option Button functionality
     document.addEventListener('click', function(event) {
         if (event.target && event.target.classList.contains('add-option-btn')) {
-            var optionsContainer = event.target.previousElementSibling;
+            var questionIndex = event.target.getAttribute('data-question-index');
+            var optionsContainer = event.target.closest('.question-item').querySelector('.options-container');
             var optionIndex = optionsContainer.querySelectorAll('.option-item').length;
 
             var newOptionItem = document.createElement('div');
             newOptionItem.classList.add('option-item', 'mb-3');
             newOptionItem.innerHTML = `
-                <label for="option_${String.fromCharCode(65 + optionIndex)}">Option ${String.fromCharCode(65 + optionIndex)}:</label>
+                <label for="option_${questionIndex}_${optionIndex}">Option ${String.fromCharCode(65 + optionIndex)}:</label>
                 <div class="input-group">
-                    <input type="text" class="form-control" name="options[${optionsContainer.dataset.questionIndex}][]" value="">
+                    <input type="text" class="form-control" name="options[${questionIndex}][]" value="">
+                    <input type="radio" name="correct_option[${questionIndex}]" value="${optionIndex}">
                     <button type="button" class="btn btn-danger delete-option-btn"><i class="fas fa-trash-alt"></i></button>
                 </div>
             `;
@@ -180,6 +186,10 @@
             var questionTextarea = questionItem.querySelector('textarea');
             questionTextarea.setAttribute('name', 'questions[' + questionIndex + ']');
 
+            // Update question points input name attribute
+            var questionPointsInput = questionItem.querySelector('input[type="number"]');
+            questionPointsInput.setAttribute('name', 'points[' + questionIndex + ']');
+
             // Update options container dataset index
             var optionsContainer = questionItem.querySelector('.options-container');
             optionsContainer.dataset.questionIndex = questionIndex;
@@ -188,9 +198,12 @@
             var optionItems = questionItem.querySelectorAll('.option-item');
             optionItems.forEach(function(optionItem, optionIndex) {
                 var optionLabel = optionItem.querySelector('label');
-                var optionInput = optionItem.querySelector('input');
-                optionLabel.setAttribute('for', 'question' + (questionIndex + 1) + '_option_' + String.fromCharCode(65 + optionIndex));
+                var optionInput = optionItem.querySelector('input[type="text"]');
+                var optionRadio = optionItem.querySelector('input[type="radio"]');
+                optionLabel.setAttribute('for', 'option_' + questionIndex + '_' + optionIndex);
                 optionInput.setAttribute('name', 'options[' + questionIndex + '][]');
+                optionRadio.setAttribute('name', 'correct_option[' + questionIndex + ']');
+                optionRadio.setAttribute('value', optionIndex);
             });
         });
     }
