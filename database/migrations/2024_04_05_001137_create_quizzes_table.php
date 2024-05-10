@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('title');
             $table->dateTime('quiz_deadline')->nullable();
             $table->integer('quiz_time')->nullable(); // Assuming time in minutes
+            $table->string('type')->default('multiple_choice');
             $table->timestamps();
         });
     }

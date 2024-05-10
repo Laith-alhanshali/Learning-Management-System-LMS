@@ -11,8 +11,8 @@
 
             <!-- Default Question with Options -->
             <div class="card mb-4 question-item">
-                <div class="card-header">
-                    <div class="row">
+                <div class="card-header bg-primary text-white">
+                    <div class="row align-items-center">
                         <div class="col">
                             <h5 class="card-title mb-0">Question 1</h5>
                         </div>
@@ -22,14 +22,14 @@
                     </div>
                 </div>
                 <div class="card-body">
-                    <div class="mb-3">
+                    <div class="form-group mb-3">
                         <label for="question1">Question:</label>
                         <textarea class="form-control @error('questions.0') is-invalid @enderror" id="question1" name="questions[]" rows="3">{{ old('questions.0') }}</textarea>
                         @error('questions.0')
                         <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
-                    <div class="mb-3">
+                    <div class="form-group mb-3">
                         <label for="points1">Points:</label>
                         <input type="number" class="form-control @error('points.0') is-invalid @enderror" id="points1" name="points[]" value="{{ old('points.0') }}" min="1">
                         @error('points.0')
@@ -41,8 +41,8 @@
                             <label for="question1_option_0">Option A:</label>
                             <div class="input-group">
                                 <input type="text" class="form-control @error('options.0.0') is-invalid @enderror" name="options[0][]" value="{{ old('options.0.0') }}">
-                                <input type="checkbox" name="correct_options[0][]" value="0">
-                                <button type="button" class="btn btn-danger delete-option-btn"><i class="fas fa-trash-alt"></i></button>
+                                <input type="checkbox" name="correct_options[0][]" value="0" class="form-check-input ml-3">
+                                <button type="button" class="btn btn-danger delete-option-btn ml-3"><i class="fas fa-trash-alt"></i></button>
                             </div>
                             @error('options.0.0')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -52,8 +52,8 @@
                             <label for="question1_option_1">Option B:</label>
                             <div class="input-group">
                                 <input type="text" class="form-control @error('options.0.1') is-invalid @enderror" name="options[0][]" value="{{ old('options.0.1') }}">
-                                <input type="checkbox" name="correct_options[0][]" value="1">
-                                <button type="button" class="btn btn-danger delete-option-btn"><i class="fas fa-trash-alt"></i></button>
+                                <input type="checkbox" name="correct_options[0][]" value="1" class="form-check-input ml-3">
+                                <button type="button" class="btn btn-danger delete-option-btn ml-3"><i class="fas fa-trash-alt"></i></button>
                             </div>
                             @error('options.0.1')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -71,6 +71,7 @@
         </form>
     </div>
 </div>
+
 
 <script>
     document.getElementById('addQuestionBtn').addEventListener('click', function() {

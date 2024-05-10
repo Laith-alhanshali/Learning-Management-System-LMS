@@ -48,8 +48,13 @@ Route::post('/subjects/{subject}/quizzes/process-type-selection', [QuizControlle
 Route::get('/subjects/{subject}/quizzes/multiple-choice', [QuizController::class, 'createMultipleChoice'])->name('quizzes.createMultipleChoice');
 Route::post('/subjects/{subject}/quizzes/multiple-choice', [QuizController::class, 'storeMultipleChoice'])->name('quizzes.storeMultipleChoice');
 Route::get('/subjects/{subject}/quizzes/essay', [QuizController::class, 'createEssay'])->name('quizzes.createEssay');
+Route::post('/subjects/{subject}/quizzes/essay', [QuizController::class, 'storeEssay'])->name('quizzes.storeEssay');
 Route::get('/subjects/{subject}/quizzes/select-correct', [QuizController::class, 'createSelectCorrect'])->name('quizzes.createSelectCorrect');
 Route::post('/subjects/{subject}/quizzes/select-correct', [QuizController::class, 'storeSelectCorrect'])->name('quizzes.storeSelectCorrect');
+Route::post('/subjects/{subject}/quizzes/{quiz}/submit', [QuizController::class, 'submit'])->name('quizzes.submit');
+Route::get('/subjects/{subject}/quizzes/{quiz}/results/{grade}', [QuizController::class, 'showResults'])->name('quizzes.showResults');
+Route::get('/subjects/{subject}/quizzes/{quiz}/submissions', [QuizController::class, 'viewSubmissions'])->name('quizzes.viewSubmissions');
+Route::get('quizzes/{subject}/quiz/{quiz}/submission/{userId}', [QuizController::class, 'viewSubmissionDetails'])->name('quizzes.viewSubmissionDetails');
 
 Route::resource('subjects', ProjectController::class)->middleware('auth');//middleware will only allow authorized users to access // /subjects will be handled by projectController class.
 Route::resource('subjects.tasks', TaskController::class)->shallow()->middleware('auth');

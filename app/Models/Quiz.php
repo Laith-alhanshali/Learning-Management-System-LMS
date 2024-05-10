@@ -9,10 +9,12 @@ class Quiz extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['title', 'subject_id', 'quiz_deadline', 'quiz_time'];
+    protected $fillable = ['title', 'subject_id', 'quiz_deadline', 'quiz_time', 'quiz_start_time', 'is_locked', 'type'];
 
-    protected $dates = [
-        'quiz_deadline',
+    protected $casts = [
+        'quiz_deadline' => 'datetime',
+        'quiz_start_time' => 'datetime',
+        'is_locked' => 'boolean',
     ];
 
     public function subject()
@@ -20,7 +22,13 @@ class Quiz extends Model
         return $this->belongsTo(Subject::class);
     }
 
-    public function questions() {
+    public function questions()
+    {
         return $this->hasMany(Question::class);
+    }
+
+    public function answers()
+    {
+        return $this->hasMany(Answer::class);
     }
 }

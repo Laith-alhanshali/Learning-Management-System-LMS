@@ -68,7 +68,6 @@ class TaskController extends Controller
      */
     public function update(StoreTaskRequest $request, Task $task)
     {
-        dd($request);
         $task->update($request->validated());
         return redirect()->route('subjects.show', ['subject' => $task->subject_id]);
     }

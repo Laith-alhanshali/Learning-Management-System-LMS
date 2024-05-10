@@ -2,9 +2,9 @@
 
 @section('page')
 <div class="container mt-4">
-    <div class="card">
+    <div class="card shadow-lg p-4 rounded">
         <div class="card-body">
-            <h2 class="card-title">Solution Details</h2>
+            <h2 class="card-title mb-4">Solution Details</h2>
             <ul class="list-group list-group-flush">
                 <li class="list-group-item"><strong>Description:</strong> {{ $solution->description }}</li>
                 <li class="list-group-item"><strong>Submitter Name:</strong> {{ $solution->submitter_name }}</li>
@@ -18,45 +18,50 @@
                 @endif
             </ul>
 
-            <!-- Back Button -->
-            <a href="{{ route('tasks.show', ['task' => $solution->task_id]) }}" class="btn btn-secondary mt-3">Back to Task</a>
-            @if ($solution->file_path)
-                <a href="#" class="btn btn-info mt-3" id="downloadLink">Download Solution</a>
-            @endif
-            @if (Auth::user()->is_teacher && $solution->evaluation_points !== null)
-                <button type="button" class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#modifyGradeModal">
-                    Modify Grade
-                </button>
-            @endif
-            <div class="modal fade" id="modifyGradeModal" tabindex="-1" aria-labelledby="modifyGradeModalLabel" aria-hidden="true">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="modifyGradeModalLabel">Modify Grade</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                        </div>
-                        <div class="modal-body">
-                            <form id="modifyGradeForm" action="{{ route('solutions.update', ['solution' => $solution->id]) }}" method="POST">
-                                @csrf
-                                @method('PUT')
-                                <div class="mb-3">
-                                    <label for="evaluation_points" class="form-label">Current Grade:</label>
-                                    <input type="text" class="form-control" value="{{ $solution->evaluation_points }}" disabled>
-                                </div>
-                                <div class="mb-3">
-                                    <label for="new_evaluation_points" class="form-label">New Grade:</label>
-                                    <input type="number" class="form-control" id="evaluation_points" name="evaluation_points" value="{{ $solution->evaluation_points }}" required>
-                                </div>
-                                <button type="submit" class="btn btn-primary">Save Changes</button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
+            <!-- Buttons -->
+            <div class="d-flex justify-content-end mt-4">
+                <a href="{{ route('tasks.show', ['task' => $solution->task_id]) }}" class="btn btn-secondary me-2">Back to Task</a>
+                @if ($solution->file_path)
+                    <a href="#" class="btn btn-info me-2" id="downloadLink">Download Solution</a>
+                @endif
+                @if (Auth::user()->is_teacher && $solution->evaluation_points !== null)
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modifyGradeModal">Modify Grade</button>
+                @endif
             </div>
         </div>
     </div>
 </div>
 
+<!-- Modify Grade Modal -->
+<div class="modal fade" id="modifyGradeModal" tabindex="-1" aria-labelledby="modifyGradeModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modifyGradeModalLabel">Modify Grade</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="modifyGradeForm" action="{{ route('solutions.update', ['solution' => $solution->id]) }}" method="POST">
+                    @csrf
+                    @method('PUT')
+                    <div class="mb-3">
+                        <label for="evaluation_points" class="form-label">Current Grade:</label>
+                        <input type="text" class="form-control" value="{{ $solution->evaluation_points }}" disabled>
+                    </div>
+                    <div class="mb-3">
+                        <label for="new_evaluation_points" class="form-label">New Grade:</label>
+                        <input type="number" class="form-control" id="evaluation_points" name="evaluation_points" value="{{ $solution->evaluation_points }}" required>
+                    </div>
+                    <div class="d-flex justify-content-end">
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Download Script -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
     document.getElementById('downloadLink').addEventListener('click', function(event) {
