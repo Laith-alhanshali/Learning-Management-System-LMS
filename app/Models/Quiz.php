@@ -31,4 +31,9 @@ class Quiz extends Model
     {
         return $this->hasMany(Answer::class);
     }
+
+    public function isSubmittedBy($userId)
+    {
+        return $this->answers()->where('user_id', $userId)->exists();
+    }
 }

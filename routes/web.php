@@ -3,6 +3,7 @@
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\FileController;
+use App\Http\Controllers\GradesController;
 use App\Http\Controllers\PeopleController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProjectController;
@@ -55,6 +56,11 @@ Route::post('/subjects/{subject}/quizzes/{quiz}/submit', [QuizController::class,
 Route::get('/subjects/{subject}/quizzes/{quiz}/results/{grade}', [QuizController::class, 'showResults'])->name('quizzes.showResults');
 Route::get('/subjects/{subject}/quizzes/{quiz}/submissions', [QuizController::class, 'viewSubmissions'])->name('quizzes.viewSubmissions');
 Route::get('quizzes/{subject}/quiz/{quiz}/submission/{userId}', [QuizController::class, 'viewSubmissionDetails'])->name('quizzes.viewSubmissionDetails');
+Route::put('/subjects/{subject}/quizzes/{quiz}/users/{userId}/update-grade', [QuizController::class, 'updateGrade'])->name('quizzes.updateGrade');
+
+Route::get('/subjects/{subject}/grades', [GradesController::class, 'index'])->name('grades.index');
+Route::get('/subjects/{subject}/grades/{user}', [GradesController::class, 'showStudentGrades'])->name('grades.show');
+
 
 Route::resource('subjects', ProjectController::class)->middleware('auth');//middleware will only allow authorized users to access // /subjects will be handled by projectController class.
 Route::resource('subjects.tasks', TaskController::class)->shallow()->middleware('auth');
@@ -64,7 +70,6 @@ Route::resource('contact', ContactController::class)->only(['index'])->names('co
 Route::resource('subjects.files', FileController::class)->shallow()->middleware('auth');
 Route::get('/subjects/{subject}/quizzes', [QuizController::class, 'index'])->name('quizzes.list');
 Route::resource('subjects.quizzes', QuizController::class)->shallow()->middleware('auth');
-
 
 Auth::routes();
 Auth::routes();

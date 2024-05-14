@@ -11,8 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('answers', function (Blueprint $table) {
-            $table->json('answers')->nullable()->after('grade');
+        Schema::table('quizzes', function (Blueprint $table) {
+            $table->json('submitted_by')->nullable()->after('quiz_start_time');
         });
     }
 
@@ -21,8 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('answers', function (Blueprint $table) {
-            $table->dropColumn('answers');
+        Schema::table('quizzes', function (Blueprint $table) {
+            $table->dropColumn('submitted_by');
         });
     }
 };

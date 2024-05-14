@@ -10,7 +10,7 @@ class Answer extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['quiz_id', 'user_id', 'submitter_name', 'submission_date', 'grade', 'answers'];
+    protected $fillable = ['quiz_id', 'user_id', 'submitter_name', 'submission_date', 'students_answers', 'grade', 'quiz_name'];
 
     public function quiz()
     {

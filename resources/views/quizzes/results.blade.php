@@ -38,6 +38,7 @@
                         </li>
                         @endforeach
                     </ul>
+                    <a href="{{ route('subjects.quizzes.index', ['subject' => $subject->id]) }}" class="btn btn-secondary mt-3">Back To Quizzes</a>
                 </div>
             </div>
         </div>

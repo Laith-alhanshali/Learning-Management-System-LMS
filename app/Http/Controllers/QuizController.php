@@ -161,6 +161,11 @@ class QuizController extends Controller
         if (!$quiz->quiz_start_time) {
             $quiz->quiz_start_time = now(); // or any other appropriate time
         }
+        // Initialize submitted_by column as an empty array if it's null
+        if (is_null($quiz->submitted_by)) {
+            $quiz->submitted_by = [];
+        }
+
         $quiz->save();
 
         // other logic
@@ -169,14 +174,22 @@ class QuizController extends Controller
     public function show(Subject $subject, Quiz $quiz)
     {
         $subject = $quiz->subject;
-        // Retrieve questions for the current quiz
-        $questions = $quiz->questions()->with('options')->get();
+
+        // Retrieve all quizzes with the same name as the current quiz
+        $relatedQuizzes = Quiz::where('title', $quiz->title)->get();
+
+        // Collect all questions associated with the related quizzes
+        $questions = collect();
+        foreach ($relatedQuizzes as $relatedQuiz) {
+            $questions = $questions->merge($relatedQuiz->questions()->with('options')->get());
+        }
 
         // Fetch correct options for each question
         $correctOptions = [];
         foreach ($questions as $question) {
             $correctOptions[$question->id] = $question->options->where('is_correct', true)->pluck('id')->toArray();
         }
+
         $this->startQuiz($quiz->id);
 
         return view('quizzes.show', compact('subject', 'quiz', 'questions', 'correctOptions'));
@@ -329,16 +342,39 @@ class QuizController extends Controller
     public function submit(Request $request, Subject $subject, Quiz $quiz)
     {
         $user = Auth::user();
+        // Get the current user's ID
+        $userId = Auth::id();
+        // Add the current user's ID to the submitted IDs array if it's not already present
+        $submittedBy = $quiz->submitted_by ?? [];
+        if (!is_array($submittedBy)) {
+            $submittedBy = json_decode($submittedBy, true) ?? [];
+        }
+
+        // Check if the user ID is already in the submittedBy array
+        if (!in_array($userId, $submittedBy)) {
+            // If not, add the user ID
+            $submittedBy[] = $userId;
+            $quiz->submitted_by = $submittedBy;
+            $quiz->save();
+        }
+
         // Validate the form data
         $validatedData = $request->validate([
             'answers.*' => 'required', // Assuming each answer is required
         ]);
 
         $answers = $validatedData['answers'] ?? []; // Check if answers array is set, otherwise use an empty array
+
+        // Save the answers to the students_answers attribute
+        $studentsAnswers = [];
+        foreach ($answers as $questionId => $answer) {
+            $studentsAnswers[$questionId] = $answer;
+        }
+
         // Calculate the grade
         if (!empty($answers)) {
             $grade = $this->calculateGrade($quiz, $answers);
-        }else{
+        } else {
             $grade = 0;
         }
 
@@ -349,9 +385,9 @@ class QuizController extends Controller
         $answer->submitter_name = $user->name;
         $answer->submission_date = now()->format('Y-m-d H:i');
         $answer->grade = $grade;
-        // $answer->answers = json_encode($validatedData['answers']);
+        $answer->students_answers = json_encode($studentsAnswers); // Save the answers to students_answers attribute
+        $answer->quiz_name = $quiz->title; // Set the quiz name
         $answer->save();
-        $request->session()->put('quiz_answers', $answers);
         // Redirect to the quiz results page
         return redirect()->route('quizzes.showResults', [
             'subject' => $subject,
@@ -424,13 +460,32 @@ class QuizController extends Controller
             abort(403, 'Unauthorized action.');
         }
 
+        // Retrieve quizzes with the same name as the current quiz
+        $quizzes = Quiz::where('title', $quiz->title)->pluck('id');
+
+        // Retrieve submissions by user id for all quizzes with the same name
+        $submissions = Answer::whereIn('quiz_id', $quizzes)
+            ->where('user_id', $userId)
+            ->with('user')
+            ->get();
+
+        $submission = Answer::where('quiz_id', $quiz->id)->where('user_id', $userId)->firstOrFail();
+
+        // Retrieve questions for all quizzes with the same name
+        $questions = Question::whereIn('quiz_id', $quizzes)->with('options')->get();
+        // Return the view to display submission details
+        return view('quizzes.submission-details', compact('subject', 'quiz', 'submission', 'submissions', 'questions'));
+    }
+
+    public function updateGrade(Request $request, Subject $subject, Quiz $quiz, $userId)
+    {
         // Retrieve the submission by user id
         $submission = Answer::where('quiz_id', $quiz->id)->where('user_id', $userId)->firstOrFail();
-        dd($submission);
-        // Retrieve questions and answers for the submission
-        $questions = $quiz->questions()->with('options')->get();
 
-        // Return the view to display submission details
-        return view('quizzes.submission-details', compact('subject', 'quiz', 'submission', 'questions'));
+        // Update the grade
+        $submission->grade = $request->grade;
+        $submission->save();
+
+        return response()->json(['message' => 'Grade updated successfully']);
     }
 }

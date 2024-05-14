@@ -4,12 +4,14 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
+class CreateAnswersTable extends Migration
 {
     /**
      * Run the migrations.
+     *
+     * @return void
      */
-    public function up(): void
+    public function up()
     {
         Schema::create('answers', function (Blueprint $table) {
             $table->id();
@@ -17,6 +19,8 @@ return new class extends Migration
             $table->unsignedBigInteger('user_id')->nullable();
             $table->string('submitter_name')->nullable();
             $table->dateTime('submission_date')->nullable();
+            $table->string('quiz_name')->nullable(); // Add quiz_name column
+            $table->json('students_answers')->nullable();
             $table->integer('grade')->nullable(); // Add grade column
             $table->timestamps();
 
@@ -28,9 +32,11 @@ return new class extends Migration
 
     /**
      * Reverse the migrations.
+     *
+     * @return void
      */
-    public function down(): void
+    public function down()
     {
-        Schema::dropIfExists('answer');
+        Schema::dropIfExists('answers');
     }
-};
+}
