@@ -3,15 +3,15 @@
 @section('page')
 
 <div class="container py-5">
-    <div class="card shadow-lg p-4">
+    <div class="card shadow-lg p-4 rounded">
         <h2 class="card-title mb-4">Create Essay Quiz</h2>
         <form id="essayQuizForm" action="{{ route('quizzes.storeEssay', ['subject' => $subject]) }}" method="post">
             @csrf
             <input type="hidden" name="quiz_id" value="{{ $quiz->id }}">
 
             <!-- Default Question with Options -->
-            <div class="card mb-4 question-item">
-                <div class="card-header">
+            <div class="card mb-4 question-item shadow-sm">
+                <div class="card-header bg-primary text-white">
                     <div class="row">
                         <div class="col">
                             <h5 class="card-title mb-0">Question 1</h5>
@@ -44,19 +44,25 @@
             <!-- Add Question Button -->
             <button type="button" id="addQuestionBtn" class="btn btn-secondary mb-3"><i class="fas fa-plus"></i> Add Question</button>
 
-            <button type="submit" class="btn btn-primary">Create Quiz</button>
+            <button style="margin-bottom: 13px;" type="submit" class="btn btn-primary">Create Quiz</button>
         </form>
     </div>
 </div>
 
 <script src="https://cdn.tiny.cloud/1/x279vwxc4onreg9yjnmsaw821m95446pnyin8fwqz27qi5ky/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
 <script>
-    tinymce.init({
-        selector: '.tinymce-editor',
-        plugins: 'advlist autolink lists link image charmap print preview anchor searchreplace visualblocks code fullscreen insertdatetime media table paste code help wordcount',
-        toolbar: 'undo redo | formatselect | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | outdent indent | numlist bullist | forecolor backcolor | link image | removeformat | code | subscript superscript | mathsymbol formula | media table | searchreplace | visualblocks code fullscreen insertdatetime | wordcount',
-        height: 400,
-        content_css: '//www.tiny.cloud/css/codepen.min.css',
+    function initTinyMCE(selector) {
+        tinymce.init({
+            selector: selector,
+            plugins: 'advlist autolink lists link image charmap print preview anchor searchreplace visualblocks code fullscreen insertdatetime media table paste code help wordcount',
+            toolbar: 'undo redo | formatselect | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | outdent indent | numlist bullist | forecolor backcolor | link image | removeformat | code | subscript superscript | mathsymbol formula | media table | searchreplace | visualblocks code fullscreen insertdatetime | wordcount',
+            height: 400,
+            content_css: '//www.tiny.cloud/css/codepen.min.css',
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        initTinyMCE('.tinymce-editor');
     });
 
     document.getElementById('addQuestionBtn').addEventListener('click', function() {
@@ -65,9 +71,9 @@
 
         // Create a new question item
         var newQuestionItem = document.createElement('div');
-        newQuestionItem.classList.add('card', 'mb-4', 'question-item');
+        newQuestionItem.classList.add('card', 'mb-4', 'question-item', 'shadow-sm');
         newQuestionItem.innerHTML = `
-            <div class="card-header">
+            <div class="card-header bg-primary text-white">
                 <div class="row">
                     <div class="col">
                         <h5 class="card-title mb-0">Question ${newQuestionIndex + 1}</h5>
@@ -93,6 +99,9 @@
 
         // Append the new question item to the form
         questionItemsContainer.insertBefore(newQuestionItem, document.getElementById('addQuestionBtn'));
+
+        // Reinitialize TinyMCE for the new textarea
+        initTinyMCE(`#question${newQuestionIndex + 1}`);
     });
 
     // Delete question functionality

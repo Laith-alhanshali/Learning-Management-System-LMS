@@ -17,6 +17,8 @@ class SolutionController extends Controller
         ]);
         $task = Task::findOrFail($task);
         $subject = Task::findOrFail($subject);
+
+        $this->authorize('create', [Solution::class, $task]);
         // Get the authenticated user
         $user = auth()->user();
 
@@ -39,6 +41,7 @@ class SolutionController extends Controller
 
     public function show($solution)
     {
+        $this->authorize('view', $solution);
         $taskModel = $solution->task;
         $subject = $solution->task->subject;
         return view('solutions.show', [
@@ -78,6 +81,7 @@ class SolutionController extends Controller
 
     public function upload(Request $request, $subject, $task, $solution)
     {
+        $this->authorize('upload', $solution);
         $request->validate([
             'file' => 'required|mimes:pdf,doc,docx,zip,rar|max:10240',
         ]);

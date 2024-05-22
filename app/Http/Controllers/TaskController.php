@@ -58,7 +58,7 @@ class TaskController extends Controller
      */
     public function edit(Task $task)
     {
-        $this->authorize('access', $task);
+        $this->authorize('edit', $task);
         $subject = $task->subject;
         return view('tasks.edit', compact('task', 'subject'));
     }
@@ -68,8 +68,11 @@ class TaskController extends Controller
      */
     public function update(StoreTaskRequest $request, Task $task)
     {
+        $this->authorize('edit', $task);
+
         $task->update($request->validated());
-        return redirect()->route('subjects.show', ['subject' => $task->subject_id]);
+
+        return redirect()->route('tasks.show', ['task' => $task->id])->with('success', 'Task updated successfully.');
     }
 
     /**
@@ -77,12 +80,12 @@ class TaskController extends Controller
      */
     public function destroy(Task $task)
     {
-        $this->authorize('access', $task);
+        $this->authorize('delete', $task);
         $subject = $task->subject;
         $tasks = $subject->tasks;
-        $task->delete();
         session()->flash('success', 'Task deleted successfully.');
-        return view('subjects.tasks', compact('subject', 'tasks'));
-        // return redirect()->route('subjects.tasks', compact('subject', 'task'))->with('success', 'Task and its solutions have been deleted successfully.');
+        $task->delete();
+        // return view('subjects.tasks', compact('subject', 'tasks'));
+        return redirect()->route('subjects.tasks.index', compact('subject', 'task'))->with('success', 'Task have been deleted successfully.');
     }
 }

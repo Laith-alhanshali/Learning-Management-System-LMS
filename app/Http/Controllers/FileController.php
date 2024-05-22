@@ -11,13 +11,14 @@ class FileController extends Controller
 {
     public function index(Subject $subject)
     {
-        $this->authorize('access', $subject);
+        $this->authorize('viewAny', File::class);
         $files = $subject->files;
         return view('subjects.files', compact('subject', 'files'));
     }
 
     public function store(Request $request, Subject $subject)
     {
+        $this->authorize('create', [File::class, $subject]);
         $request->validate([
             'file' => 'required|file|max:10240', // Example: max 10MB
         ]);
@@ -36,6 +37,7 @@ class FileController extends Controller
 
     public function download(File $file)
     {
+        $this->authorize('view', $file);
         return response()->download(storage_path('app/' . $file->path));
     }
 
@@ -50,6 +52,7 @@ class FileController extends Controller
 
     public function destroy(Subject $subject, File $file)
     {
+        $this->authorize('delete', $file);
         // Delete the file from storage
         Storage::delete($file->path);
 

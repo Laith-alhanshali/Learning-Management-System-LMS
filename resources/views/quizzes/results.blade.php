@@ -9,35 +9,13 @@
                     <h4 class="mb-0">Quiz Results: {{ $quiz->title }}</h4>
                 </div>
 
-                <div class="card-body">
-                    <div class="grade">
+                <div class="card-body text-center">
+                    <div class="grade mb-4">
                         <h5>Your Grade: {{ $grade }}</h5>
                     </div>
-
-                    <ul class="list-group">
-                        @foreach ($questions as $question)
-                        <li class="list-group-item">
-                            @if ($question->quiz->type === 'essay')
-                            <div class="question">
-                                <h5>{!! $question->question !!}</h5>
-                                <p class="mb-0">Answer: {!! $selectedAnswers[$question->id] ?? '' !!}</p>
-                            </div>
-                            @else
-                            <div class="question">
-                                <h5>{{ $question->question }}</h5>
-                                <ul class="options">
-                                    @foreach ($question->options as $option)
-                                    <li>
-                                        <input type="{{ $question->quiz->type === 'multiple_choice' ? 'radio' : 'checkbox' }}" disabled {{ isset($selectedAnswers[$question->id]) && (is_array($selectedAnswers[$question->id]) && in_array($option->id, $selectedAnswers[$question->id])) ? 'checked' : '' }}>
-                                        <label>{{ $option->text }}</label>
-                                    </li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                            @endif
-                        </li>
-                        @endforeach
-                    </ul>
+                    <div class="alert alert-warning" role="alert">
+                        If the quiz has an essay question, please wait for the teacher to grade it.
+                    </div>
                     <a href="{{ route('subjects.quizzes.index', ['subject' => $subject->id]) }}" class="btn btn-secondary mt-3">Back To Quizzes</a>
                 </div>
             </div>
@@ -53,41 +31,29 @@
         border-bottom: none;
         border-top-left-radius: 15px;
         border-top-right-radius: 15px;
+        background-color: #007bff;
+        color: white;
+        padding: 20px;
     }
 
     .card-body {
-        padding: 30px;
+        padding: 40px;
     }
 
     .grade h5 {
         font-weight: bold;
+        font-size: 24px;
+        margin-bottom: 20px;
+        color: #28a745;
+    }
+
+    .alert {
+        font-size: 16px;
         margin-bottom: 20px;
     }
 
-    .question {
-        margin-bottom: 20px;
-    }
-
-    .question h5 {
-        font-weight: bold;
-        margin-bottom: 10px;
-    }
-
-    .options {
-        list-style: none;
-        padding-left: 0;
-    }
-
-    .options li {
-        margin-bottom: 10px;
-    }
-
-    input[type="radio"],
-    input[type="checkbox"] {
-        margin-right: 10px;
-    }
-
-    label {
+    .btn {
+        padding: 10px 20px;
         font-size: 16px;
     }
 </style>

@@ -19,11 +19,10 @@ class QuizFactory extends Factory
     {
         return [
             'subject_id' => Subject::factory(),
-            'name' => $this->faker->sentence,
-            'description' => $this->faker->paragraph(),
-            'deadline' => $this->faker->dateTimeBetween('now', '+1 month')->format('Y-m-d H:i:s'),
-            'answer' => $this->faker->optional()->sentence,
-            // Add other quiz-related fields
+            'title' => $this->faker->sentence,
+            'quiz_deadline' => $this->faker->dateTimeBetween('now', '+1 month')->format('Y-m-d H:i:s'),
+            'quiz_time' => $this->faker->numberBetween(30, 120), // Example: 30 to 120 minutes
+            'type' => 'multiple_choice', // Default to 'multiple_choice'
         ];
     }
 }

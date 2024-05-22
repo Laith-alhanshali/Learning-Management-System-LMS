@@ -39,10 +39,12 @@
                     <div class="options-container">
                         <div class="option-item mb-3">
                             <label for="question1_option_0">Option A:</label>
-                            <div class="input-group">
+                            <div class="input-group align-items-center">
                                 <input type="text" class="form-control @error('options.0.0') is-invalid @enderror" name="options[0][]" value="{{ old('options.0.0') }}">
-                                <input type="checkbox" name="correct_options[0][]" value="0" class="form-check-input ml-3">
-                                <button type="button" class="btn btn-danger delete-option-btn ml-3"><i class="fas fa-trash-alt"></i></button>
+                                <div class="form-check ms-3">
+                                    <input type="checkbox" name="correct_options[0][]" value="0" class="form-check-input">
+                                </div>
+                                <button type="button" class="btn btn-danger delete-option-btn ms-3"><i class="fas fa-trash-alt"></i></button>
                             </div>
                             @error('options.0.0')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -50,10 +52,12 @@
                         </div>
                         <div class="option-item mb-3">
                             <label for="question1_option_1">Option B:</label>
-                            <div class="input-group">
+                            <div class="input-group align-items-center">
                                 <input type="text" class="form-control @error('options.0.1') is-invalid @enderror" name="options[0][]" value="{{ old('options.0.1') }}">
-                                <input type="checkbox" name="correct_options[0][]" value="1" class="form-check-input ml-3">
-                                <button type="button" class="btn btn-danger delete-option-btn ml-3"><i class="fas fa-trash-alt"></i></button>
+                                <div class="form-check ms-3">
+                                    <input type="checkbox" name="correct_options[0][]" value="1" class="form-check-input">
+                                </div>
+                                <button type="button" class="btn btn-danger delete-option-btn ms-3"><i class="fas fa-trash-alt"></i></button>
                             </div>
                             @error('options.0.1')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -67,7 +71,7 @@
             <!-- Add Question Button -->
             <button type="button" id="addQuestionBtn" class="btn btn-secondary mb-3"><i class="fas fa-plus"></i> Add Question</button>
 
-            <button type="submit" class="btn btn-primary">Create Quiz</button>
+            <button style="margin-bottom: 13px;" type="submit" class="btn btn-primary">Create Quiz</button>
         </form>
     </div>
 </div>

@@ -14,17 +14,20 @@ class QuizController extends Controller
 {
     public function index(Subject $subject)
     {
+        $this->authorize('viewAny', [Quiz::class, $subject]);
         $quizzes = $subject->quizzes()->latest()->get(); // Fetch quizzes associated with the subject
         return view('quizzes.list', compact('quizzes', 'subject'));
     }
 
     public function create(Subject $subject)
     {
+        $this->authorize('create', [Quiz::class, $subject]);
         return view('quizzes.create', compact('subject'));
     }
 
     public function storeMultipleChoice(Request $request, Subject $subject)
     {
+        $this->authorize('create', [Quiz::class, $subject]);
         // Validate the request data
         $request->validate([
             'questions.*' => 'required|string|max:255',
@@ -72,6 +75,7 @@ class QuizController extends Controller
 
     public function storeSelectCorrect(Request $request, Subject $subject)
     {
+        $this->authorize('create', [Quiz::class, $subject]);
         // Validate the request data
         $request->validate([
             'quiz_id' => 'required|exists:quizzes,id',
@@ -119,6 +123,7 @@ class QuizController extends Controller
 
     public function store(Request $request, Subject $subject)
     {
+        $this->authorize('create', [Quiz::class, $subject]);
         // Validate the request data
         $request->validate([
             'questions.*' => 'required|string|max:255', // Assuming questions are strings
@@ -198,7 +203,7 @@ class QuizController extends Controller
     public function edit(Subject $subject, Quiz $quiz)
     {
         // Check if the logged-in user is authorized to edit the quiz
-        $this->authorize('access', $quiz);
+        $this->authorize('edit', $quiz);
         $subject = $quiz->subject;
         // Return the view to edit the quiz
         return view('quizzes.edit', compact('subject', 'quiz'));
@@ -207,7 +212,7 @@ class QuizController extends Controller
     public function update(Request $request, Subject $subject, Quiz $quiz)
     {
         // Check if the logged-in user is authorized to update the quiz
-        $this->authorize('access', $quiz);
+        $this->authorize('update', $quiz);
 
         // Validate the request data
         $request->validate([
@@ -228,14 +233,24 @@ class QuizController extends Controller
         // Redirect back to the quiz page with a success message
         return redirect()->route('quizzes.show', ['subject' => $subject->id, 'quiz' => $quiz->id])->with('success', 'Quiz updated successfully.');
     }
+
     public function destroy(Subject $subject, Quiz $quiz)
     {
-        // Delete quiz logic here
+        // Check if the logged-in user is authorized to delete the quiz
+        $this->authorize('edit', $quiz);
+
+        // Delete the quiz
+        $quiz->delete();
+
+        // Redirect back to the quizzes index page with a success message
+        return redirect()->route('subjects.quizzes.index', ['subject' => $subject->id])->with('success', 'Quiz deleted successfully.');
     }
+
 
     // Additional methods for creating specific types of quizzes
     public function createMultipleChoice(Subject $subject)
     {
+        $this->authorize('create', [Quiz::class, $subject]);
         $quiz = $subject->quizzes()->latest()->first();
         if (!$quiz) {
             // Handle the case where the quiz doesn't exist
@@ -246,6 +261,7 @@ class QuizController extends Controller
 
     public function createEssay(Subject $subject)
     {
+        $this->authorize('create', [Quiz::class, $subject]);
         $quiz = $subject->quizzes()->latest()->first();
         if (!$quiz) {
             // Handle the case where the quiz doesn't exist
@@ -256,6 +272,7 @@ class QuizController extends Controller
 
     public function storeEssay(Request $request, Subject $subject)
     {
+        $this->authorize('create', [Quiz::class, $subject]);
         // Validate the request data
         $request->validate([
             'questions.*' => 'required|string|max:255',
@@ -291,6 +308,8 @@ class QuizController extends Controller
 
     public function createSelectCorrect(Subject $subject)
     {
+        $this->authorize('create', [Quiz::class, $subject]);
+        // $this->authorize('edit', $quiz);
         $quiz = $subject->quizzes()->latest()->first();
         if (!$quiz) {
             // Handle the case where the quiz doesn't exist
@@ -299,8 +318,9 @@ class QuizController extends Controller
         return view('quizzes.createSelectCorrect', compact('subject', 'quiz'));
     }
 
-    public function processTypeSelection(Request $request, $subject)
+    public function processTypeSelection(Request $request, Subject $subject)
     {
+        $this->authorize('create', [Quiz::class, $subject]);
         // Validate the request data
         $request->validate([
             'quiz_type' => 'required|in:multiple_choice,essay,select_correct',
@@ -320,7 +340,7 @@ class QuizController extends Controller
         $quiz->title = $quizTitle;
         $quiz->quiz_deadline = $quizDeadline;
         $quiz->quiz_time = $quizTimeLimit;
-        $quiz->subject_id = $subject;
+        $quiz->subject_id = $subject->id;
         $quiz->type = $quizType; // Save the quiz type
         $quiz->save();
 
@@ -403,6 +423,11 @@ class QuizController extends Controller
             $query->where('title', $quiz->title);
         })->with('options')->get();
 
+        // Check if the quiz answers are present in the session
+        // if (!session()->has('quiz_answers')) {
+        //     return redirect()->route('subjects.quizzes.index', $subject)->with('error', 'Quiz answers not found in session.');
+        // }
+
         // Convert the JSON string of answers into an array
         $selectedAnswers = session('quiz_answers');
 
@@ -444,7 +469,7 @@ class QuizController extends Controller
     public function viewSubmissions(Subject $subject, Quiz $quiz)
     {
         // Check if the logged-in user is authorized to view submissions
-        $this->authorize('access', $quiz);
+        $this->authorize('create', [Quiz::class, $subject]);
 
         // Retrieve submissions for the quiz
         $submissions = $quiz->answers()->with('user')->get();

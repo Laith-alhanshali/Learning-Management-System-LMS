@@ -107,13 +107,15 @@ class ProjectController extends Controller
     public function registerSubject(Request $request)
     {
         $subjectId = $request->input('subject_id');
-        $studentId = $request->input('student_id');
+        $studentId = $request->input('student_id', auth()->id()); // Use authenticated user's ID if student_id is not provided
 
         // Attach the student to the subject
         $subject = Subject::findOrFail($subjectId);
-        $subject->students()->attach($studentId);
 
-        return redirect()->route('subjects.show', ['subject' => $subjectId])
-            ->with('success', 'Student has been successfully registered for the subject.');
+        if (!$subject->students()->where('user_id', $studentId)->exists()) {
+            $subject->students()->attach($studentId);
+        }
+
+        return redirect('/subjects')->with('success', 'Student has been successfully registered for the subject.');
     }
 }

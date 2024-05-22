@@ -44,7 +44,7 @@
 </div>
 
 <style>
-    
+
     /* Existing Styles */
     .card {
         transition: transform 0.3s;

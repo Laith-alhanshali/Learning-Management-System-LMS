@@ -2,7 +2,7 @@
 
 @section('page')
 <div class="container mt-4">
-    <div class="card shadow-lg p-4 rounded">
+    <div class="card shadow-lg p-4 rounded-3d">
         <div class="card-body">
             <h2 class="card-title mb-4">Solution Details</h2>
             <ul class="list-group list-group-flush">
@@ -35,7 +35,7 @@
 <!-- Modify Grade Modal -->
 <div class="modal fade" id="modifyGradeModal" tabindex="-1" aria-labelledby="modifyGradeModalLabel" aria-hidden="true">
     <div class="modal-dialog">
-        <div class="modal-content">
+        <div class="modal-content rounded-3d">
             <div class="modal-header">
                 <h5 class="modal-title" id="modifyGradeModalLabel">Modify Grade</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -151,4 +151,73 @@
             });
     });
 </script>
+
+<style>
+    .rounded-3d {
+        border-radius: 15px;
+        background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease-in-out;
+    }
+
+    .rounded-3d:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border-color: #007bff;
+    }
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+        border-color: #0056b3;
+    }
+
+    .btn-info {
+        background-color: #17a2b8;
+        border-color: #17a2b8;
+    }
+
+    .btn-info:hover {
+        background-color: #117a8b;
+        border-color: #117a8b;
+    }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        border-color: #6c757d;
+    }
+
+    .btn-secondary:hover {
+        background-color: #545b62;
+        border-color: #545b62;
+    }
+
+    .btn-close {
+        outline: none;
+    }
+
+    .list-group-item {
+        border-radius: 10px;
+        background: #f8f9fa;
+    }
+
+    .card {
+        border: none;
+    }
+
+    .modal-content {
+        border-radius: 15px;
+    }
+
+    .form-control {
+        border-radius: 10px;
+    }
+
+    .form-label {
+        font-weight: bold;
+    }
+</style>
 @endsection

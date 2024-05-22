@@ -4,7 +4,7 @@
 <div class="container mt-5">
     <div class="d-flex justify-content-end mb-3"> <!-- Align the dropdown to the right -->
         <div class="form-group">
-            <label for="sortSelect">Sort by:</label>
+            <label for="sortSelect" class="font-weight-bold text-dark">Sort by:</label>
             <select id="sortSelect" class="form-control">
                 <option value="credit_value">Credit Value</option>
                 <option value="created_at">Created At</option>
@@ -16,31 +16,29 @@
     <div class="row row-cols-1 row-cols-md-4 g-4" id="subjectCards">
         @foreach($subjects as $subject)
         <div class="col">
-            <div class="card h-100 border-0 shadow">
+            <div class="card h-100 border-0 shadow-lg rounded-3d subject-card">
                 <div class="position-relative">
                     @if ($subject['image_url'])
-                    <img src="{{ $subject['image_url'] }}" class="card-img-top" alt="{{ $subject['name'] }}">
+                    <img src="{{ $subject['image_url'] }}" class="card-img-top rounded-top-3d" alt="{{ $subject['name'] }}">
                     @else
-                    <img src="https://wallpapers.com/images/featured/study-pictures-6ovzato85a4dtczb.jpg" class="card-img-top" alt="Default Image">
+                    <img src="https://wallpapers.com/images/featured/study-pictures-6ovzato85a4dtczb.jpg" class="card-img-top rounded-top-3d" alt="Default Image">
                     @endif
                     <div class="overlay"></div>
                 </div>
-                <div class="card-body position-relative text-dark"> <!-- Set text color to dark -->
+                <div class="card-body position-relative text-dark">
                     <h5 class="card-title">{{ $subject['name'] }}</h5>
-                    <p class="card-text"><small class="text-muted">Last updated {{ $subject->updated_at->diffForHumans() }}</small></p>
-                    <p class="card-text"><small class="text-muted">Credit value {{ $subject->credit_value }}</small></p>
+                    <p class="card-text"><small class="text-muted updated-at">Last updated {{ $subject->updated_at->diffForHumans() }}</small></p>
+                    <p class="card-text"><small class="text-muted credit-value">Credit value {{ $subject->credit_value }}</small></p>
                     <a href="/subjects/{{ $subject['id'] }}" class="btn btn-primary stretched-link">Open</a>
                 </div>
             </div>
         </div>
         @endforeach
-    </div>
-    <div class="row mt-4">
-        <div class="col-md-4 mx-auto">
-            <div class="card h-100 border-0 shadow">
-                <div class="card-body text-center">
+        <div class="col">
+            <div class="card h-100 border-0 shadow-lg rounded-3d subject-card">
+                <div class="card-body text-center d-flex flex-column justify-content-center align-items-center">
                     <h5 class="card-title">Create a new subject</h5>
-                    <a href="/subjects/create" class="btn btn-secondary btn-block">Create</a>
+                    <a href="/subjects/create" class="btn btn-primary btn-block mt-2">Create</a>
                 </div>
             </div>
         </div>
@@ -48,7 +46,17 @@
 </div>
 
 <style>
-    /* Add your custom styles here */
+    body {
+        background-color: #f8f9fa; /* Light background color */
+    }
+
+    .container {
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
     .card {
         transition: transform 0.3s;
         background-color: #fff;
@@ -56,6 +64,19 @@
 
     .card:hover {
         transform: scale(1.05);
+    }
+
+    .subject-card {
+        background-color: #f0f0f0; /* Slightly darker background for subject cards */
+    }
+
+    .rounded-3d {
+        border-radius: 15px;
+    }
+
+    .rounded-top-3d {
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
     }
 
     .overlay {
@@ -69,6 +90,7 @@
 
     .card-title {
         font-size: 1.5rem;
+        font-weight: bold;
     }
 
     .card-text {
@@ -94,6 +116,10 @@
         background-color: #545b62;
         border-color: #545b62;
     }
+
+    .form-group label {
+        font-weight: bold;
+    }
 </style>
 
 <script>
@@ -109,7 +135,7 @@
                 if (sortBy === 'name') {
                     return aValue.localeCompare(bValue);
                 } else {
-                    return aValue - bValue; // Compare numeric values directly for credit value
+                    return aValue - bValue;
                 }
             });
             subjectCards.innerHTML = '';
@@ -121,11 +147,11 @@
                 case 'name':
                     return subjectCard.querySelector('.card-title').innerText.toLowerCase();
                 case 'credit_value':
-                    return parseInt(subjectCard.querySelector('.credit-value').innerText);
+                    return parseInt(subjectCard.querySelector('.credit-value').innerText.split(' ')[2]);
                 case 'created_at':
                     return new Date(subjectCard.querySelector('.created-at').innerText);
                 case 'updated_at':
-                    return new Date(subjectCard.querySelector('.updated-at').innerText);
+                    return new Date(subjectCard.querySelector('.updated-at').innerText.split(' ')[2]);
                 default:
                     return '';
             }

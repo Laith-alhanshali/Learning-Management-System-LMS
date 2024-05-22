@@ -106,7 +106,7 @@
                             _token: '{{ csrf_token() }}'
                         },
                         success: function(response) {
-                            // Reload the page to update the displayed grade
+                            // Reload the page to update the displayed grade 
                             location.reload();
                         },
                         error: function(xhr) {
