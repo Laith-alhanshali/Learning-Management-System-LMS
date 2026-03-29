@@ -6,6 +6,10 @@ use App\Models\Solution;
 use App\Models\Task;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\Process\Exception\ProcessFailedException;
+use Symfony\Component\Process\Process;
+use Illuminate\Support\Facades\Http;
 
 class SolutionController extends Controller
 {
@@ -65,18 +69,21 @@ class SolutionController extends Controller
         ]);
     }
 
-    public function update(Request $request, $solution)
+    public function update(Request $request, Solution $solution)
     {
-        $this->authorize('access', $solution);
+        // Validate the request
         $request->validate([
             'evaluation_points' => 'required|integer',
         ]);
 
+        // Update the solution
         $solution->update([
             'evaluation_points' => $request->evaluation_points,
         ]);
 
-        return redirect()->route('solutions.show', ['solution' => $solution->id])->with('success', 'Grade modified successfully');
+        // Store success message in the session
+        return redirect()->route('solutions.show', ['solution' => $solution->id])
+            ->with('success', 'Grade submitted successfully');
     }
 
     public function upload(Request $request, $subject, $task, $solution)
@@ -85,7 +92,6 @@ class SolutionController extends Controller
         $request->validate([
             'file' => 'required|mimes:pdf,doc,docx,zip,rar|max:10240',
         ]);
-
         if ($request->hasFile('file')) {
             // Store the uploaded file
             $file = $request->file('file');
@@ -103,6 +109,28 @@ class SolutionController extends Controller
                 ->with('success', 'File uploaded successfully');
         } else {
             return response()->json(['message' => 'File upload failed'], 500);
+        }
+    }
+
+    public function compile(Request $request)
+    {
+        $response = Http::post('https://api.jdoodle.com/v1/execute', [
+            'clientId' => env('JDOODLE_CLIENT_ID'),
+            'clientSecret' => env('JDOODLE_CLIENT_SECRET'),
+            'script' => $request->cpp_code,
+            'language' => 'cpp',
+            'versionIndex' => '0',
+        ]);
+
+        if ($response->successful()) {
+            return response()->json([
+                'output' => $response->json('output'),
+                'error' => $response->json('statusCode') !== 200 ? $response->json('output') : null,
+            ]);
+        } else {
+            return response()->json([
+                'error' => 'Failed to compile the code. Please try again.',
+            ], 500);
         }
     }
 }

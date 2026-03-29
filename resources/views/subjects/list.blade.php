@@ -27,7 +27,8 @@
                 </div>
                 <div class="card-body position-relative text-dark">
                     <h5 class="card-title">{{ $subject['name'] }}</h5>
-                    <p class="card-text"><small class="text-muted updated-at">Last updated {{ $subject->updated_at->diffForHumans() }}</small></p>
+                    <p class="card-text"><small class="text-muted created-at">Created at {{ $subject->created_at }}</small></p>
+                    <p class="card-text"><small class="text-muted updated-at">Last updated {{ $subject->updated_at }}</small></p>
                     <p class="card-text"><small class="text-muted credit-value">Credit value {{ $subject->credit_value }}</small></p>
                     <a href="/subjects/{{ $subject['id'] }}" class="btn btn-primary stretched-link">Open</a>
                 </div>
@@ -44,10 +45,37 @@
         </div>
     </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const sortSelect = document.getElementById('sortSelect');
+
+        // Set the sortSelect value to the current sort option
+        sortSelect.value = "{{ $sort }}";
+
+        sortSelect.addEventListener('change', function() {
+            const sortBy = this.value;
+            window.location.href = `?sort=${sortBy}`;
+        });
+
+        @if(session('success'))
+        Swal.fire({
+            icon: 'success',
+            title: '{{ session('
+            success ') }}',
+            showConfirmButton: false,
+            timer: 2500
+        });
+        @endif
+    });
+</script>
 
 <style>
     body {
-        background-color: #f8f9fa; /* Light background color */
+        background-color: #f8f9fa;
+        /* Light background color */
+        overflow-y: auto;
+        /* Enable vertical scrolling */
     }
 
     .container {
@@ -57,6 +85,16 @@
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     }
 
+    .row-cols-1 .col {
+        margin-bottom: 20px;
+        /* Add spacing between rows */
+    }
+
+    .subject-card {
+        background-color: #f0f0f0;
+        /* Slightly darker background for subject cards */
+    }
+
     .card {
         transition: transform 0.3s;
         background-color: #fff;
@@ -64,10 +102,6 @@
 
     .card:hover {
         transform: scale(1.05);
-    }
-
-    .subject-card {
-        background-color: #f0f0f0; /* Slightly darker background for subject cards */
     }
 
     .rounded-3d {
@@ -80,7 +114,8 @@
     }
 
     .overlay {
-        background: rgba(0, 0, 0, 0); /* Adjust the alpha value as needed (0.1 for more transparency) */
+        background: rgba(0, 0, 0, 0);
+        /* Adjust the alpha value as needed (0.1 for more transparency) */
         position: absolute;
         top: 0;
         left: 0;
@@ -121,42 +156,5 @@
         font-weight: bold;
     }
 </style>
-
-<script>
-    document.addEventListener("DOMContentLoaded", function() {
-        const sortSelect = document.getElementById('sortSelect');
-        const subjectCards = document.getElementById('subjectCards');
-
-        sortSelect.addEventListener('change', function() {
-            const sortBy = this.value;
-            const sortedSubjects = [...subjectCards.children].sort((a, b) => {
-                const aValue = getSortValue(a, sortBy);
-                const bValue = getSortValue(b, sortBy);
-                if (sortBy === 'name') {
-                    return aValue.localeCompare(bValue);
-                } else {
-                    return aValue - bValue;
-                }
-            });
-            subjectCards.innerHTML = '';
-            sortedSubjects.forEach(subject => subjectCards.appendChild(subject));
-        });
-
-        function getSortValue(subjectCard, sortBy) {
-            switch(sortBy) {
-                case 'name':
-                    return subjectCard.querySelector('.card-title').innerText.toLowerCase();
-                case 'credit_value':
-                    return parseInt(subjectCard.querySelector('.credit-value').innerText.split(' ')[2]);
-                case 'created_at':
-                    return new Date(subjectCard.querySelector('.created-at').innerText);
-                case 'updated_at':
-                    return new Date(subjectCard.querySelector('.updated-at').innerText.split(' ')[2]);
-                default:
-                    return '';
-            }
-        }
-    });
-</script>
 
 @endsection

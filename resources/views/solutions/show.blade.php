@@ -10,21 +10,20 @@
                 <li class="list-group-item"><strong>Submitter Name:</strong> {{ $solution->submitter_name }}</li>
                 <li class="list-group-item"><strong>Submitter Email:</strong> {{ $solution->submitter_email }}</li>
                 <li class="list-group-item"><strong>Submission Date:</strong> {{ $solution->submission_date ? \Carbon\Carbon::parse($solution->submission_date)->format('Y-m-d H:i') : 'Not available' }}</li>
-                @if ($solution->evaluation_points)
-                    <li class="list-group-item"><strong>Evaluation points:</strong> {{ $solution->evaluation_points }}</li>
+                @if ($solution->evaluation_points !== null)
+                    <li class="list-group-item"><strong>Evaluation Points:</strong> {{ $solution->evaluation_points }}</li>
                 @endif
                 @if ($solution->file_path)
-                    <li class="list-group-item"><strong>Uploaded File:</strong> {{ $solution->file_path }}</li> <!-- Display file path for testing -->
+                    <li class="list-group-item"><strong>Uploaded File:</strong> {{ $solution->file_name }}</li>
                 @endif
             </ul>
 
-            <!-- Buttons -->
             <div class="d-flex justify-content-end mt-4">
                 <a href="{{ route('tasks.show', ['task' => $solution->task_id]) }}" class="btn btn-secondary me-2">Back to Task</a>
                 @if ($solution->file_path)
                     <a href="#" class="btn btn-info me-2" id="downloadLink">Download Solution</a>
                 @endif
-                @if (Auth::user()->is_teacher && $solution->evaluation_points !== null)
+                @if (Auth::user()->is_teacher)
                     <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modifyGradeModal">Modify Grade</button>
                 @endif
             </div>
@@ -32,7 +31,6 @@
     </div>
 </div>
 
-<!-- Modify Grade Modal -->
 <div class="modal fade" id="modifyGradeModal" tabindex="-1" aria-labelledby="modifyGradeModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content rounded-3d">
@@ -50,7 +48,7 @@
                     </div>
                     <div class="mb-3">
                         <label for="new_evaluation_points" class="form-label">New Grade:</label>
-                        <input type="number" class="form-control" id="evaluation_points" name="evaluation_points" value="{{ $solution->evaluation_points }}" required>
+                        <input type="number" class="form-control" id="new_evaluation_points" name="evaluation_points" value="{{ $solution->evaluation_points }}" required>
                     </div>
                     <div class="d-flex justify-content-end">
                         <button type="submit" class="btn btn-primary">Save Changes</button>
@@ -61,7 +59,6 @@
     </div>
 </div>
 
-<!-- Download Script -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
     document.getElementById('downloadLink').addEventListener('click', function(event) {
@@ -117,10 +114,16 @@
                 method: 'POST',
                 body: formData,
                 headers: {
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                    'X-Requested-With': 'XMLHttpRequest'
                 },
             })
-            .then(response => response.json())
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
             .then(data => {
                 if (data.success) {
                     // If the update is successful, close the modal and show a success message
@@ -151,7 +154,17 @@
             });
     });
 </script>
-
+<script>
+    // Handle the response from the upload form
+    @if(session('success'))
+    Swal.fire({
+        icon: 'success',
+        title: '{{ session('success') }}',
+        showConfirmButton: false,
+        timer: 2500
+    });
+    @endif
+</script>
 <style>
     .rounded-3d {
         border-radius: 15px;

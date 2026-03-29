@@ -1,14 +1,15 @@
-@extends('layouts.ma    in')
+@extends('layouts.main')
 
 @section('content')
-<div class="container py-5">
+<div class="container mt-4">
     <div class="row justify-content-center">
         <div class="col-md-8">
-            <div class="card shadow-lg">
-                <div class="card-header bg-primary text-white text-center">
-                    <h4>{{ __('Reset Password') }}</h4>
+            <div class="card shadow-lg border-0 rounded-lg mt-5">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h2>{{ __('Reset Password') }}</h2>
                 </div>
-                <div class="card-body">
+
+                <div class="card-body p-5">
                     @if (session('status'))
                         <div class="alert alert-success" role="alert">
                             {{ session('status') }}
@@ -19,9 +20,11 @@
                         @csrf
 
                         <div class="form-group row mb-3">
-                            <label for="email" class="col-md-4 col-form-label text-md-right">{{ __('Email Address') }}</label>
+                            <label for="email" class="col-md-4 col-form-label text-md-end">{{ __('Email Address') }}</label>
                             <div class="col-md-6">
-                                <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
+                                <input id="email" type="email" 
+                                       class="form-control @error('email') is-invalid @enderror" 
+                                       name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
                                 @error('email')
                                     <span class="invalid-feedback" role="alert">
                                         <strong>{{ $message }}</strong>
@@ -31,8 +34,8 @@
                         </div>
 
                         <div class="form-group row mb-0">
-                            <div class="col-md-6 offset-md-4">
-                                <button type="submit" class="btn btn-primary btn-block">
+                            <div class="col-md-8 offset-md-4">
+                                <button type="submit" class="btn btn-primary btn-lg btn-block">
                                     {{ __('Send Password Reset Link') }}
                                 </button>
                             </div>
@@ -50,10 +53,20 @@
     }
 
     .container {
-        border-radius: 15px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        background-color: #ffffff;
-        padding: 40px;
+        margin-top: 60px;
+    }
+
+    .card {
+        border-radius: 10px;
+    }
+
+    .card-header {
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+    }
+
+    .form-control {
+        border-radius: 5px;
     }
 
     .btn-primary {
@@ -64,18 +77,6 @@
     .btn-primary:hover {
         background-color: #0056b3;
         border-color: #0056b3;
-    }
-
-    .card-header {
-        font-size: 1.25rem;
-    }
-
-    .form-group {
-        margin-bottom: 1rem;
-    }
-
-    .invalid-feedback {
-        display: block;
     }
 </style>
 @endsection

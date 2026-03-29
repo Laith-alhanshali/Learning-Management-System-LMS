@@ -46,6 +46,17 @@
 
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
+    // Handle the response from the upload form
+    @if(session('success'))
+    Swal.fire({
+        icon: 'success',
+        title: '{{ session('success') }}',
+        showConfirmButton: false,
+        timer: 2500
+    });
+    @endif
+</script>
+<script>
     document.getElementById('downloadLink').addEventListener('click', function(event) {
         event.preventDefault(); // Prevent the default behavior of the link
 

@@ -451,7 +451,6 @@ class QuizController extends Controller
                 $answerData = array_map('intval', $answerData);
                 sort($answerData);
                 if ($correctOptions === $answerData) {
-                    // dd($correctOptions, $answerData, $grade);
                     $grade += $question->options()->where('is_correct', true)->first()->points;
                 }
             } elseif ($question->quiz->type === 'multiple_choice') {
@@ -462,7 +461,6 @@ class QuizController extends Controller
                 }
             }
         }
-        // dd("this is the grade", $grade);
         return $grade;
     }
 

@@ -1,9 +1,9 @@
 @extends('layouts.subject-layout')
-@section('page')
 
-<!-- Main Content -->
-<div class="container main-content py-5">
+@section('page')
+<div class="container py-5">
     <div class="container-fluid">
+        <!-- Content here -->
         <div class="row my-4">
             <div class="col-md-4">
                 <img src="{{ $subject->image_url ? $subject->image_url : 'https://wallpapers.com/images/featured/study-pictures-6ovzato85a4dtczb.jpg' }}" class="img-fluid rounded shadow">
@@ -55,11 +55,6 @@
                     <i class="fas fa-plus-circle"></i> Register
                 </button>
             </form>
-            @if (session('success'))
-            <div class="alert alert-success mt-3" role="alert">
-                <i class="fas fa-check-circle"></i> {{ session('success') }}
-            </div>
-            @endif
             @endif
             @endif
         </div>
@@ -95,6 +90,19 @@
     </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        @if(session('success'))
+        Swal.fire({
+            icon: 'success',
+            title: '{{ session('success') }}',
+            showConfirmButton: false,
+            timer: 2500
+        });
+        @endif
+    });
+</script>
 <style>
     .btn-info {
         background-color: #17a2b8;

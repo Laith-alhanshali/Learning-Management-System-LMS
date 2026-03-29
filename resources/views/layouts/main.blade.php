@@ -14,6 +14,7 @@
 
     <title>Learning Management System</title>
     <x-head.tinymce-config/>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 </head>
 
 @include('layouts.header')

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\SubjectFormRequest;
 use App\Models\Subject;
+use App\Models\User;
 use Illuminate\Contracts\Session\Session;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -15,11 +16,20 @@ class ProjectController extends Controller
 {
     public function index(Request $request)
     {
-        $sort = $request->query('sort', 'default');
+        $sort = $request->query('sort', 'name'); // Default sort by name
 
         switch ($sort) {
             case 'name':
-                $subjects = Subject::orderBy('name')->get();
+                $subjects = Auth::user()->subjects()->orderBy('name')->get();
+                break;
+            case 'credit_value':
+                $subjects = Auth::user()->subjects()->orderBy('credit_value')->get();
+                break;
+            case 'created_at':
+                $subjects = Auth::user()->subjects()->orderBy('created_at')->get();
+                break;
+            case 'updated_at':
+                $subjects = Auth::user()->subjects()->orderBy('updated_at')->get();
                 break;
             default:
                 $subjects = Auth::user()->subjects;
@@ -28,6 +38,7 @@ class ProjectController extends Controller
 
         return view('subjects.list', [
             'subjects' => $subjects,
+            'sort' => $sort, // Pass the current sort option to the view
         ]);
     }
 
@@ -77,7 +88,7 @@ class ProjectController extends Controller
 
         $this->authorize('access', $subject);
         $subject->update($validated_data);
-        return view('subjects.show', ['subject' => $subject]);
+        return redirect()->route('subjects.show', ['subject' => $subject])->with('success', 'Subject has been updated successfully.');
     }
 
     public function destroy(Subject $subject)
@@ -85,7 +96,7 @@ class ProjectController extends Controller
         // $subject = Subject::find($id);
         $this->authorize('access', $subject);
         $subject->delete();
-        return redirect('/subjects');
+        return redirect('/subjects')->with('success', 'Subject has been deleted successfully.');
     }
 
     public function drop(Subject $subject)
@@ -117,5 +128,33 @@ class ProjectController extends Controller
         }
 
         return redirect('/subjects')->with('success', 'Student has been successfully registered for the subject.');
+    }
+
+    public function registerStudent(Request $request)
+    {
+        $subjectId = $request->input('subject_id');
+        $studentId = $request->input('student_id', auth()->id()); // Use authenticated user's ID if student_id is not provided
+
+        // Attach the student to the subject
+        $subject = Subject::findOrFail($subjectId);
+
+        if (!$subject->students()->where('user_id', $studentId)->exists()) {
+            $subject->students()->attach($studentId);
+        }
+
+        return redirect('/subjects')->with('success', 'Student has been successfully registered for the subject.');
+    }
+
+    public function searchStudents(Request $request, Subject $subject)
+    {
+        $searchTerm = $request->input('search');
+        $students = User::where('name', 'LIKE', '%' . $searchTerm . '%')
+            ->orWhere('email', 'LIKE', '%' . $searchTerm . '%')
+            ->get()
+            ->filter(function ($student) use ($subject) {
+                return !$subject->students->contains($student);
+            });
+
+        return response()->json($students);
     }
 }

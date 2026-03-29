@@ -9,8 +9,8 @@
             <li class="nav-item"><a href="{{ route('subjects.quizzes.index', ['subject' => $subject->id]) }}" class="nav-link text-white"><i class="fas fa-question-circle"></i> Quizzes</a></li>
             <li class="nav-item"><a href="{{ route('grades.index', ['subject' => $subject->id]) }}" class="nav-link text-white"><i class="fas fa-chart-bar"></i> Grades</a></li>
             <li class="nav-item"><a href="/subjects/{{ $subject->id }}/files" class="nav-link text-white"><i class="fas fa-file"></i> Files</a></li>
-            <li class="nav-item"><a href="#" class="nav-link text-white"><i class="fas fa-book"></i> Syllabus</a></li>
-            <li class="nav-item"><a href="#" class="nav-link text-white"><i class="fas fa-certificate"></i> Badges</a></li>
+            <!-- <li class="nav-item"><a href="#" class="nav-link text-white"><i class="fas fa-book"></i> Syllabus</a></li>
+            <li class="nav-item"><a href="#" class="nav-link text-white"><i class="fas fa-certificate"></i> Badges</a></li> -->
         </ul>
         <!-- Separator Line -->
         <hr class="separator-line my-4" style="border-top: 2px solid #fff; width: 100%; margin: 0 auto;" />

@@ -77,12 +77,17 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
+                <!-- Search Input -->
+                <div class="input-group mb-3">
+                    <input type="text" id="studentSearch" class="form-control" placeholder="Search for students...">
+                    <button class="btn btn-outline-secondary" type="button" id="searchButton">Search</button>
+                </div>
                 <!-- List of Unregistered Students -->
-                <ul class="list-group">
+                <ul class="list-group" id="studentList">
                     @foreach($allStudents as $student)
                     @unless($subject->students->contains($student))
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        {{ $student->name }}
+                    <li class="list-group-item d-flex justify-content-between align-items-center student-item">
+                        {{ $student->name }} ({{ $student->email }})
                         <form action="{{ route('subjects.register') }}" method="POST" class="d-inline">
                             @csrf
                             <input type="hidden" name="subject_id" value="{{ $subject->id }}">
@@ -141,6 +146,40 @@
         modalCreated.textContent = userCreated;
         modalUpdated.textContent = userUpdated;
     });
+
+    // Search functionality with AJAX
+    document.getElementById('searchButton').addEventListener('click', function() {
+        var searchTerm = document.getElementById('studentSearch').value;
+        searchStudents(searchTerm);
+    });
+
+    function searchStudents(searchTerm) {
+        var subjectId = "{{ $subject->id }}";
+        fetch(`/subjects/${subjectId}/students/search?search=${searchTerm}`)
+            .then(response => response.json())
+            .then(data => {
+                var studentList = document.getElementById('studentList');
+                studentList.innerHTML = '';
+
+                data.forEach(student => {
+                    var studentItem = document.createElement('li');
+                    studentItem.classList.add('list-group-item', 'd-flex', 'justify-content-between', 'align-items-center', 'student-item');
+                    studentItem.innerHTML = `
+                        ${student.name} (${student.email})
+                        <form action="{{ route('subjects.register') }}" method="POST" class="d-inline">
+                            @csrf
+                            <input type="hidden" name="subject_id" value="${subjectId}">
+                            <input type="hidden" name="student_id" value="${student.id}">
+                            <button type="submit" class="btn btn-success">Register</button>
+                        </form>
+                    `;
+                    studentList.appendChild(studentItem);
+                });
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+    }
 </script>
 
 <style>

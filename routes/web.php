@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AnnouncementController;
+use App\Http\Controllers\Auth\CustomForgotPasswordController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\GradesController;
@@ -61,6 +62,15 @@ Route::put('/subjects/{subject}/quizzes/{quiz}/users/{userId}/update-grade', [Qu
 Route::get('/subjects/{subject}/grades', [GradesController::class, 'index'])->name('grades.index');
 Route::get('/subjects/{subject}/grades/{user}', [GradesController::class, 'showStudentGrades'])->name('grades.show');
 
+// compile c++ code
+Route::post('/solutions/compile', [SolutionController::class, 'compile'])->name('solutions.compile');
+
+// Password Reset Routes
+Route::get('password/reset', [CustomForgotPasswordController::class, 'showLinkRequestForm'])->name('password.request');
+Route::post('password/email', [CustomForgotPasswordController::class, 'sendResetLinkEmail'])->name('password.email');
+
+// Search For Students
+Route::get('/subjects/{subject}/students/search', [ProjectController::class, 'searchStudents'])->name('subjects.students.search');
 
 Route::resource('subjects', ProjectController::class)->middleware('auth');//middleware will only allow authorized users to access // /subjects will be handled by projectController class.
 Route::resource('subjects.tasks', TaskController::class)->shallow()->middleware('auth');

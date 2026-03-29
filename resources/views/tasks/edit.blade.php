@@ -8,30 +8,32 @@
             @csrf
             @method('PUT')
 
-            <div class="mb-3">
-                <label for="name" class="form-label">Task name</label>
-                <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" name="name" value="{{ old('name', $task->name) }}">
-                @error('name')
-                <div class="invalid-feedback">
-                    {{ $message }}
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="name" class="form-label">Task name</label>
+                    <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" name="name" value="{{ old('name', $task->name) }}">
+                    @error('name')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                    @enderror
                 </div>
-                @enderror
+
+                <div class="col-md-6">
+                    <label for="points" class="form-label">Points</label>
+                    <input type="number" class="form-control @error('points') is-invalid @enderror" id="points" name="points" value="{{ old('points', $task->points) }}">
+                    @error('points')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                    @enderror
+                </div>
             </div>
 
             <div class="form-group mb-4">
                 <label for="editor_description" class="form-label">Task Description</label>
                 <x-forms.tinymce-editor name="editor_description" :content="old('editor_description', $task->description ?? '')" />
                 @error('editor_description')
-                <div class="invalid-feedback">
-                    {{ $message }}
-                </div>
-                @enderror
-            </div>
-
-            <div class="mb-3">
-                <label for="points" class="form-label">Points</label>
-                <input type="number" class="form-control @error('points') is-invalid @enderror" id="points" name="points" value="{{ old('points', $task->points) }}">
-                @error('points')
                 <div class="invalid-feedback">
                     {{ $message }}
                 </div>
